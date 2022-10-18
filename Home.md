@@ -132,7 +132,7 @@ for field in magneticfields:
 
 ## Helpful features
 
-###Tasks
+### Tasks
 Within loops, you can also perform qc.Tasks, which is a method for introducing arbitrary functions/scripts into the loop. For example, you could wait until your setup has reached a certain temperature before running the experiment using
 ```python
 def waitfortemp(setpoint):
@@ -162,7 +162,7 @@ keithley.volt.arbsweep([1,0.08,0.5,0.66,0.45,0.456,1.11])
 ```
 Another usecase for arbsweep could be sweeps with regions of low and high data point densities. For example if you know the location of narrow peaks, you might want to create a list with a high density of data points around those points, while moving quickly between them
 
-##Analysis
+## Analysis
 Python has a rich array of tools for plotting and analysis. Matplotlib generates publication quality figures, packages such as scipy, lmfit and iminuit provide fitting and analysis tools.
 If you want to load some previously measured data, you can use 
 ```python
