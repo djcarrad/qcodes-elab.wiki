@@ -37,7 +37,7 @@ Hitting ‘tab’ acts as autocomplete/suggest; useful if you can’t remember/d
 
 However, sometimes you want to customize things. Qcodes therefore provides a couple of solutions. First, you may want to simply measure a scaled parameter, for example if you are using an external current preamplifier, or if you want to convert units. Here you can use ‘ScaledParameter’<br>
 ```python
-Current_scaled = qc.ScaledParameter(lockin.curr,gain=1e-6,name='current_scaled',label='current',unit='A')
+current_scaled = qc.ScaledParameter(lockin.curr,gain=1e-6,name='current_scaled',label='current',unit='A')
 ```
 Or if you wanted to plot the 2point conductance in units of 2e2/h, accounting for both an external current pre-amp and a voltage divider, you could use<br>
 ```python
