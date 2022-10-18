@@ -15,10 +15,12 @@ The below graphic gives a rough conceptualisation of qcodes structure. The Stati
 ![qcodes diagram](https://user-images.githubusercontent.com/33693954/196423826-f4eea836-173e-410d-beb3-848058debf84.jpg)
 
 
-# Starting qcodes
+# Using qcodes
 In the relevant ‘Measurements’ folder, create a folder with your name. Then create another folder with the date and the sample you are measuring. In that folder, create a folder called ‘data’, and copy over the jupyter notebook file “template for elab measurements”. Start jupyter notebook or jupyter lab from the taskbar.
 
-# Setting up to do measurements
+The following explains the functionality presented in the template.
+
+## Setting up to do measurements
 Usually, you will set and measure parameters already belonging to specific instruments e.g. voltages and currents in lock-in amplifiers and SMUs. These parameters are defined in the instrument drivers, e.g.<br>
 ```python
 keithley_2600.smua.volt()
@@ -77,7 +79,7 @@ station=qc.Station(k1,k2,lockin,resistance,timer,threegate)
 ```
 The station is a kind of virtual representation of your physical measurement setup. A very nice feature is that it collect all the metadata related to the instruments and parameters. When we start a measurement, station will automatically dump all of this information into a metadata file. Forgot to write down which timeconstant you used on the lockin? Don’t worry, station saved it for you! Wrote down the wrong value for where gate voltage 5? No worries, station has you covered.
 
-# Actually measuring something
+## Actually measuring something
 Now we are ready to measure. First, declare to the station which dependent parameters you wish to measure. These should be all the parameters you expect to change over the course of a measurement. Static instrument properties, e.g. lockin time constant, frequency and range get dumped into the metadata file.
 ```python
 station.set_measurement(timer,k1.curr,k2.curr,temperature)
@@ -87,23 +89,33 @@ Next, define a measurement loop, where an independent parameter is swept through
 loop=qc.Loop(k1.volt.sweep(0,0.1,0.01),delay=0.1).each(*station.measure())
 ```
 Within sweep, you define the start and end points for your sweep, as well as the step size. You can optionally define a number of points instead of the step size
+```python
 loop=qc.Loop(k1.volt.sweep(0,0.1,num=101),delay=0.1).each(*station.measure())
+```
 Delay defines how long the measurement should wait between datapoints. This number should be twice as long as any integration or averaging time in your instruments.
+
 We then establish a dataset associated with the loop. Qcodes automatically detects the parameters, whether they are (in)dependent, their units, etc. You should provide a name for the dataset. Typically this will include the name of the device you are measuring, the sweeping parameter and range, and the values of anything else you might think is important.
+
+```python
 data=loop.get_data_set(name='dev1 Vsd(0 0.1)V with Vg=1V voltagedivider=1e-3’)
-print(data) to check that everything looks OK.
+print(data)
+```python
 Finally, we want to make a plot window, put various parameters in various subplots, and run the measurement.
+```python
 pp=qc.Plot()
 data.publisher=pp
 pp.add(data.keith_smua_curr,subplot=0)
 pp.add(data.timer,title='time',name='time',subplot=1)
 _=loop.run()
-
-Now you have some data!
+```
 If you have two independent variables, you can embed the original loop within an outer loop.
+```python
 loop_outer=qc.Loop(k2.volt.sweep(0,1,0.1).delay=0.1).each(loop)
+```
 Then declare a dataset for this loop using get_data_set, plot it, and run it. The plotting will automatically realise you are running a two-dimensional sweep and plot a colourmap. 
+
 You can (as far as I know) infinitely embed loops, but plotting won’t work on >2D data sets for reasons of we are mere humans spatially confined to a pitiful three dimensional existence.  If you want to go into the third dimension (e.g. vary source-drain bias and gate voltage at specific magnetic fields), this is best done by an outer python for loop. Eg.
+```python
 pp=qc.Plot()
 magneticfields=[i*0.1 for i in range(11)]
 j=0
@@ -116,46 +128,66 @@ for field in magneticfields:
     pp.add(data.current,title='current',name='current',subplot=j)
     outergateloop.run()
     j=j+1
+```
 
-Helpful features
+## Helpful features
 
-Tasks
+###Tasks
 Within loops, you can also perform qc.Tasks, which is a method for introducing arbitrary functions/scripts into the loop. For example, you could wait until your setup has reached a certain temperature before running the experiment using
+```python
 def waitfortemp(setpoint):
     while numpy.abs(temp-setpoint):
         print(temp)
         time.sleep(5)
 loop=qc.Loop(k1.volt.sweep(0,1,0.1),delay=0.1).each(qc.Task(waitfortemp(213),*station.measure())
+```
 
 Then
 BreakIf
 You can automatically stop the loop if you are worried about something dangerous happening. For example, if you are using a Keithley on the gate, and want to ensure leakage doesn’t get out of hand.
 
-
-Different kinds of sweeps
+### Different kinds of sweeps
 In addition to the standard, linear sweep, there are two more sweep types: a logarithmic loop (useful for things such as frequency and in some cases temperature).
+```python
 freqloop=qc.Loop(lockin.frequency.logsweep(0.01,1000,num=1001),delay=0.1).each(*station.measure())
+```
 Secondly, there is arbsweep, where you can pass an arbitrary list of values for the instrument to sweep. 
 For example;
-keithley.volt.arbsweep([i**2 for i in range (101)]) or 
+```python
+keithley.volt.arbsweep([i**2 for i in range (101)])
+```
+or
+```python 
 keithley.volt.arbsweep([1,0.08,0.5,0.66,0.45,0.456,1.11])
+```
 Another usecase for arbsweep could be sweeps with regions of low and high data point densities. For example if you know the location of narrow peaks, you might want to create a list with a high density of data points around those points, while moving quickly between them
-Analysis
+
+##Analysis
 Python has a rich array of tools for plotting and analysis. Matplotlib generates publication quality figures, packages such as scipy, lmfit and iminuit provide fitting and analysis tools.
 If you want to load some previously measured data, you can use 
+```python
 qc.load_data_num(number, datafolder="data")
+```
 Number is a string in the format used, i.e. if it’s three digits, you need to use three digits e.g.
+```python
 data=qc.load_data_num(‘123’) or data=qc.load_data_num(‘002’)
+```
 
 For loading multiple data files, use
+```python
 qc.load_data_nums(listofnumbers,datafolder=”data”)
+```
 e.g.
+```python
 datafiles=qc.load_data_nums([‘002’,’123’,’436’,’020’]) 
+```
 
 When imported into qcodes, you can use data.*param_name* to load the values of a specific parameter. These are actually all stored in a dictionary under data.arrays, which means you can easily pull the names, units, etc using the standard dictionary tools
 data.metadata contains the metadata saved by station. Again it’s a dictionary, which you can dive into and pull out the parameters regarding the instruments, loop information, etc.
 
 You can also convert the data to a format suitable for InspectraGadget (launchable from taskbar). InspectraGadget expects only three columns of data, so is not quite compatible with the dictionary format of the qcodes dataset.
+```python
 from qcodes.plots.analysis_tools import IGconvert
 IGconvert(listofnumbers,z_param='camp1_conductance',x_param='default',y_param='default',datafolder='data',exportfolder="inspectragadget")
+```
 This function essentially calls qc.load_data_nums, and then dumps the chosen x,y and z columns into a .dat file with the same name as the dataset. The x and y parameters default to the two dependent parameters in the dataset. 
