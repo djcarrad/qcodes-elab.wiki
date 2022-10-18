@@ -15,7 +15,7 @@ The below graphic gives a rough conceptualisation of qcodes structure. The Stati
 ![qcodes diagram](https://user-images.githubusercontent.com/33693954/196423826-f4eea836-173e-410d-beb3-848058debf84.jpg)
 
 
-# Using qcodes
+# Using qcodes-elab
 In the relevant ‘Measurements’ folder, create a folder with your name. Then create another folder with the date and the sample you are measuring. In that folder, create a folder called ‘data’, and copy over the jupyter notebook file “template for elab measurements”. Start jupyter notebook or jupyter lab from the taskbar.
 
 The following explains the functionality presented in the template.
