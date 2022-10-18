@@ -16,7 +16,9 @@ The below graphic gives a rough conceptualisation of qcodes structure. The Stati
 
 
 # Using qcodes-elab
-In the relevant ‘Measurements’ folder, create a folder with your name. Then create another folder with the date and the sample you are measuring. In that folder, create a folder called ‘data’, and copy over the jupyter notebook file “template for elab measurements”. Start jupyter notebook or jupyter lab from the taskbar.
+In the relevant ‘Measurements’ folder, create a folder with your name. Then create another folder with the date and the sample you are measuring. In that folder, create a folder called ‘data’, and copy over the jupyter notebook file “template for elab measurements”. Start jupyter notebook or jupyter lab in the qcodes environment. On all the e-lab computers, this is possible directly from the taskbar! Otherwise in anaconda prompt:<br>
+`conda activate qcodes`
+`jupyter notebook`
 
 The following explains the functionality presented in the template.
 
@@ -41,9 +43,9 @@ Or if you wanted to plot the 2point conductance in units of 2e2/h, accounting fo
 ```python
 voltagedivider=1e-5
 currentamplifier=1e-6
-excitation=lockin.excitation()
+excitation=lockin.osc0_out()
 G0=1/7.74809173e-5
-cond2pt=qc.ScaledParameter(lockin.curr,gain=currentamplifier*G0/(voltagedivider*excitation),name='cond2pt',label='conductance',unit='2e2/h')
+cond2pt=qc.ScaledParameter(lockin.demod0_X,gain=currentamplifier*G0/(voltagedivider*excitation),name='cond2pt',label='conductance',unit='2e2/h')
 ```
 
 If you want to do more than this, e.g. combine multiple parameters, or be able to set multiple parameters simultaneously, you can use qc.Parameter. Here, you must define a get command for reading and, optionally, a set comment. The general format is
