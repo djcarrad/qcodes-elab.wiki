@@ -22,10 +22,12 @@ In the relevant ‘Measurements’ folder, create a folder with your name. Then 
 Usually, you will set and measure parameters already belonging to specific instruments e.g. voltages and currents in lock-in amplifiers and SMUs. These parameters are defined in the instrument drivers, e.g.<br>
 ```python
 keithley_2600.smua.volt()
-``` to get the parameter and <br>
+``` 
+to get the parameter and <br>
 ```python
 keithley_2600.smua.volt(1)
-``` to set the voltage to 1V <br>
+``` 
+to set the voltage to 1V <br>
 
 Hitting ‘tab’ acts as autocomplete/suggest; useful if you can’t remember/don’t know the exact parameter name you’re looking for.
 
