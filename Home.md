@@ -32,7 +32,9 @@ to set the voltage to 1V <br>
 Hitting ‘tab’ acts as autocomplete/suggest; useful if you can’t remember/don’t know the exact parameter name you’re looking for.
 
 However, sometimes you want to customize things. Qcodes therefore provides a couple of solutions. First, you may want to simply measure a scaled parameter, for example if you are using an external current preamplifier, or if you want to convert units. Here you can use ‘ScaledParameter’<br>
-`Current_scaled = qc.ScaledParameter(lockin.curr,gain=1e-6,name='current_scaled',label='current',unit='A')`<br>
+```python
+Current_scaled = qc.ScaledParameter(lockin.curr,gain=1e-6,name='current_scaled',label='current',unit='A')
+```
 Or if you wanted to plot the 2point conductance in units of 2e2/h, accounting for both an external current pre-amp and a voltage divider, you could use<br>
 ```python
 voltagedivider=1e-5
@@ -43,16 +45,22 @@ cond2pt=qc.ScaledParameter(lockin.curr,gain=currentamplifier*G0/(voltagedivider*
 ```
 
 If you want to do more than this, e.g. combine multiple parameters, or be able to set multiple parameters simultaneously, you can use qc.Parameter. Here, you must define a get command for reading and, optionally, a set comment. The general format is
-`def set_cmd(value):`<br>
-`   *some commands to set one or more parameters using 'value'*`<br>
-
-
-These can be pretty much anything, making this method very flexible. Here we measure resistance by dividing the SMU voltage by the SMU current
+```python
+def set_customparam(value):
+    parameter1(value)
+    parameter2(value*scalefactor)
+def get_customparam():
+    return(parameter1())
+customparam=qc.Parameter(name='customparam',label='custom',unit='arbitary',get_cmd=get_customparam,set_cmd=set_customparam)
+```
+Since set and get can be pretty much anything, this method very flexible. One doesn't necessarily need to specify a set command, since not all parameters are inherently 'settable'. Here we measure resistance by dividing the SMU voltage by the SMU current
+```python
 def get_resistance():
     return(k1.volt()/k1.curr())
 resistance=qc.Parameter(name='resistance',label='R',unit='Ohm',get_cmd=get_resistance)
-
-Here, we want to define a vector in three-dimensional gate space.
+```
+As another example, we could define a vector in three-dimensional gate space.
+```python
 def set_threegate(voltage):
     gate1.volt(voltage)
     gate2.volt(voltage/3)
@@ -60,15 +68,24 @@ def set_threegate(voltage):
 def get_threegate():
     gate1.volt(voltage)
 threegate=qc.Parameter(name='threegate',label='Vg_vector',unit='V',get_cmd=get_threegate,set_cmd=set_threegate)
+```
 Perhaps you would rather define the get command as some kind of radius/length of the vector; that’s up to you!
+
 Now you have connected to your instruments and defined your parameters, you should take one more step. Add them all to a station.
+```python
 station=qc.Station(k1,k2,lockin,resistance,timer,threegate)
+```
 The station is a kind of virtual representation of your physical measurement setup. A very nice feature is that it collect all the metadata related to the instruments and parameters. When we start a measurement, station will automatically dump all of this information into a metadata file. Forgot to write down which timeconstant you used on the lockin? Don’t worry, station saved it for you! Wrote down the wrong value for where gate voltage 5? No worries, station has you covered.
-Actually measuring something
+
+# Actually measuring something
 Now we are ready to measure. First, declare to the station which dependent parameters you wish to measure. These should be all the parameters you expect to change over the course of a measurement. Static instrument properties, e.g. lockin time constant, frequency and range get dumped into the metadata file.
+```python
 station.set_measurement(timer,k1.curr,k2.curr,temperature)
+```
 Next, define a measurement loop, where an independent parameter is swept through a series of discrete values, and at each discrete value, all dependent parameters are measured.
+```python
 loop=qc.Loop(k1.volt.sweep(0,0.1,0.01),delay=0.1).each(*station.measure())
+```
 Within sweep, you define the start and end points for your sweep, as well as the step size. You can optionally define a number of points instead of the step size
 loop=qc.Loop(k1.volt.sweep(0,0.1,num=101),delay=0.1).each(*station.measure())
 Delay defines how long the measurement should wait between datapoints. This number should be twice as long as any integration or averaging time in your instruments.
