@@ -20,21 +20,32 @@ In the relevant ‘Measurements’ folder, create a folder with your name. Then 
 
 # Setting up to do measurements
 Usually, you will set and measure parameters already belonging to specific instruments e.g. voltages and currents in lock-in amplifiers and SMUs. These parameters are defined in the instrument drivers, e.g.<br>
-`keithley_2600.smua.volt()` to get the parameter and <br>
-`keithley_2600.smua.volt(1)` to set the voltage to 1V <br>
+```python
+keithley_2600.smua.volt()
+``` to get the parameter and <br>
+```python
+keithley_2600.smua.volt(1)
+``` to set the voltage to 1V <br>
 
 Hitting ‘tab’ acts as autocomplete/suggest; useful if you can’t remember/don’t know the exact parameter name you’re looking for.
 
 However, sometimes you want to customize things. Qcodes therefore provides a couple of solutions. First, you may want to simply measure a scaled parameter, for example if you are using an external current preamplifier, or if you want to convert units. Here you can use ‘ScaledParameter’<br>
 `Current_scaled = qc.ScaledParameter(lockin.curr,gain=1e-6,name='current_scaled',label='current',unit='A')`<br>
 Or if you wanted to plot the 2point conductance in units of 2e2/h, accounting for both an external current pre-amp and a voltage divider, you could use<br>
-`voltagedivider=1e-5`<br>
-`currentamplifier=1e-6`<br>
-`excitation=lockin.excitation()`<br>
-`G0=1/7.74809173e-5`<br>
-`cond2pt=qc.ScaledParameter(lockin.curr,gain=currentamplifier*G0/(voltagedivider*excitation),name='cond2pt',label='conductance',unit='2e2/h')`
+```python
+voltagedivider=1e-5
+currentamplifier=1e-6
+excitation=lockin.excitation()
+G0=1/7.74809173e-5
+cond2pt=qc.ScaledParameter(lockin.curr,gain=currentamplifier*G0/(voltagedivider*excitation),name='cond2pt',label='conductance',unit='2e2/h')
+```
 
-If you want to do more than this, e.g. combine multiple parameters, or be able to set multiple parameters simultaneously, you can use qc.Parameter. Here, you must define a get command for reading and, optionally, a set comment. These can be pretty much anything, making this method very flexible. Here we measure resistance by dividing the SMU voltage by the SMU current
+If you want to do more than this, e.g. combine multiple parameters, or be able to set multiple parameters simultaneously, you can use qc.Parameter. Here, you must define a get command for reading and, optionally, a set comment. The general format is
+`def set_cmd(value):`<br>
+`   *some commands to set one or more parameters using 'value'*`<br>
+
+
+These can be pretty much anything, making this method very flexible. Here we measure resistance by dividing the SMU voltage by the SMU current
 def get_resistance():
     return(k1.volt()/k1.curr())
 resistance=qc.Parameter(name='resistance',label='R',unit='Ohm',get_cmd=get_resistance)
