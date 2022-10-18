@@ -99,7 +99,7 @@ We then establish a dataset associated with the loop. Qcodes automatically detec
 ```python
 data=loop.get_data_set(name='dev1 Vsd(0 0.1)V with Vg=1V voltagedivider=1e-3’)
 print(data)
-```python
+```
 Finally, we want to make a plot window, put various parameters in various subplots, and run the measurement.
 ```python
 pp=qc.Plot()
