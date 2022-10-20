@@ -16,7 +16,7 @@ The below graphic gives a rough conceptualisation of qcodes structure. The <span
 
 
 # Using qcodes-elab
-Each computer should have a ‘Measurements’ folder on the C or D drive. In here, create a folder with your name. Then create another folder with the date and the sample you are measuring. In that folder, copy the jupyter notebook file “qcodes-elab template”. Start jupyter notebook or jupyter lab in the qcodes environment. On all the e-lab computers, this is possible directly from the taskbar! Otherwise in anaconda prompt:<br>
+Each computer should have a ‘Measurements’ folder on the C or D drive. In here, create a folder with your name. Then create another folder with the date and the sample you are measuring. In that folder, copy the jupyter notebook file “qcodes-elab template”. Start jupyter notebook or jupyter lab in the qcodes environment. On all the e-lab computers, this is possible directly from the taskbar! Otherwise in Anaconda Prompt, cd to your folder and run:<br>
 `conda activate qcodes`<br>
 `jupyter notebook`
 
