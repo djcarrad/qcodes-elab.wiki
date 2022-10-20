@@ -6,7 +6,7 @@ Qcodes is a python-based package for collecting data. It covers the three core a
 2)	Providing a framework for the storage and organization of data
 3)	Loops, i.e. step-wise increment an independent parameter (e.g. a voltage)
 
-All up, one can vary an independent parameter, measure all dependent parameters, and store these data in a well-organised format. This is pretty much all one ever does in science. Live plotting of the data is included, although you may want to look to matplotlib or another dedicated plotting software for publication quality figures. Use of InspectraGadget for analysis of 2D datasets is also highly recommended.
+This means that one can vary an independent parameter, measure all dependent parameters, and store these data in a well-organised format. This is pretty much all one ever does in science. Live plotting of the data is included, although you may want to look to matplotlib or another dedicated plotting software for publication quality figures. Use of InspectraGadget for analysis of 2D datasets is also highly recommended.
 
 In the following, we give a brief overview of the main features of qcodes. There is no separate, comprehensive documentation, however, all the code is quite well self-documented and everything is open source. If you need to know which arguments a function takes, or which capabilities an instrument driver has, just open up the file! Or ask a friend
 
@@ -16,7 +16,7 @@ The below graphic gives a rough conceptualisation of qcodes structure. The Stati
 
 
 # Using qcodes-elab
-In the relevant ‘Measurements’ folder, create a folder with your name. Then create another folder with the date and the sample you are measuring. In that folder, create a folder called ‘data’, and copy over the jupyter notebook file “template for elab measurements”. Start jupyter notebook or jupyter lab in the qcodes environment. On all the e-lab computers, this is possible directly from the taskbar! Otherwise in anaconda prompt:<br>
+Each computer should have a ‘Measurements’ folder on the C or D drive. In here, create a folder with your name. Then create another folder with the date and the sample you are measuring. In that folder, copy the jupyter notebook file “qcodes-elab template”. Start jupyter notebook or jupyter lab in the qcodes environment. On all the e-lab computers, this is possible directly from the taskbar! Otherwise in anaconda prompt:<br>
 `conda activate qcodes`<br>
 `jupyter notebook`
 
