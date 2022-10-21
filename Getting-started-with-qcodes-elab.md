@@ -22,10 +22,12 @@ Initiate a 'station' with the instrument
 ```python
 station=qc.Station(instrument)
 ```
-Finally, set the format and location for how data will be saved. This line is kind of verbose but luckily you will likely never have to change it in your life.
+Finally, set the format and location for how data will be saved. 
 ```python
-qc.data.data_set.DataSet.location_provider=qc.FormatLocation(fmt='data/#{counter}_{name}_{date}_{time}')
+qc.set_data_format('data/#{counter}_{name}_{date}_{time}')
 ```
+Here, data will be saved in the data folder. The counter, date and time fields will be populated automatically. The name will be given manually later.
+
 The dummy instrument has two outputs for providing voltages, and two inputs for measuring voltages from the imaginary device. You can set the output with, e.g.
 ```python
 instrument.output1(0.1)
