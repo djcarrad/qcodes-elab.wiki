@@ -6,7 +6,7 @@ import time
 import qcodes as qc
 from qcodes import Plot
 import numpy as np
-from qcodes.plots.analysis_tools import IGconvert
+from qcodes.plots.analysis_tools import IGconvert, IGexport
 
 from qcodes.instrument_drivers.QDev.QDac import QDac
 from qcodes.instrument_drivers.tektronix.Keithley_2600_channels import Keithley_2600
