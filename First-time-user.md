@@ -98,3 +98,8 @@ _=outerloop.run()
 The plotting will automatically realise you are running a two-dimensional sweep and plot a colourmap. You can (as far as I know) infinitely embed loops, but plotting won’t work on >2D data sets for reasons of we are mere humans spatially confined to a pitiful three dimensional existence.
 
 # Custom parameters and more complicated experiments.
+Imagine that in your experiment, you had used an external current pre-amplifier to convert a current into a voltage, and amplify it by 1e6 before feeding the signal to the instrument. This is a very common thing to do. However, so far all the data you have recorded on input1 has been in units of volts, and a factor of a million too large! Instead of correcting for this later, you can initialise a ScaledParameter to account for this
+```python
+current=qc.ScaledParameter(instrument.input1,gain=1e-6,name='current',label='Current',unit='A')
+```
+This new parameter can be added to station and measured just like the parameters belonging to instruments. 
