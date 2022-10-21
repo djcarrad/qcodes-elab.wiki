@@ -152,6 +152,7 @@ timeloop=qc.Loop(stepper.sweep(0,1,num=101),delay=0.1).each(*station.measure())
 Above, we saw that qcodes can automatically detect 1D and 2D datasets and plot them. If you want to go into the third dimensions, this is best done by using a python outer loop. Say we want to take 2D map of output1, output2 from above, run it multiple times, and plot the resistance.
 
 ```python
+station.set_measurement(instrument.input1,instrument.input2,current,resistance)
 pp=qc.Plot()
 steps=[i*0.1 for i in range(11)]
 j=0
