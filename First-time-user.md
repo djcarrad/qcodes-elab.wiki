@@ -28,11 +28,19 @@ qc.data.data_set.DataSet.location_provider=qc.FormatLocation(fmt='data/#{counter
 ```
 The dummy instrument has two outputs for providing voltages, and two inputs for measuring voltages from the imaginary device. You can set the output with, e.g.
 ```python
-instrument.output(0.1)
+instrument.output1(0.1)
+```
+or
+```python
+instrument.output2(1.56)
 ```
 and read the value it is set to with
 ```python
-instrument.output()
+instrument.output1()
+```
+or
+```python
+instrument.output2()
 ```
 To measure the inputs, use
 ```python
