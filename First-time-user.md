@@ -76,4 +76,25 @@ pp.add(data.instrument_input2,subplot=1)
 _=loop.run()
 ```
 
-# Other loop types
+# 2D Loops and plotting
+If you have two independent variables, you can embed the original loop within an outer loop.
+```python
+loop=qc.Loop(instrument.output1.sweep(-1,1,num=21),delay=0.01).each(*station.measure())
+outerloop=qc.Loop(instrument.output2.sweep(-0.5,0.5,num=21),delay=0.1).each(loop)
+```
+
+Then declare a dataset for this loop using get_data_set, plot it, and run it.
+```python
+data=outerloop.get_data_set(name='ImaginaryDevice Vout1(-1 1)V Vout2(-0.5 0.5) T=23.2K')
+print(data)
+```
+```python
+pp=qc.Plot()
+data.publisher=pp
+pp.add(data.instrument_input1,subplot=0)
+pp.add(data.instrument_input2,subplot=1)
+_=outerloop.run()
+```
+The plotting will automatically realise you are running a two-dimensional sweep and plot a colourmap. You can (as far as I know) infinitely embed loops, but plotting won’t work on >2D data sets for reasons of we are mere humans spatially confined to a pitiful three dimensional existence.
+
+# Custom parameters and more complicated experiments.
