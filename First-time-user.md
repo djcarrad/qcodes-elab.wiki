@@ -119,7 +119,7 @@ def get_resistance():
     return(instrument.input1()/current())
 resistance=qc.Parameter(name='resistance',label='R',unit='Ohm',get_cmd=get_resistance)
 ```
-As a final example, we could move along a vector in the space of output1 and output2 by doing the following:
+As an example with both set and get, we could move along a vector in the space of output1 and output2 by doing the following:
 ```python
 def set_vector(value):
     instrument.output1(value+0.1)
@@ -129,3 +129,38 @@ def get_vector():
 OutputVector=qc.Parameter(name='OutputVector',label='Vector',unit='V',get_cmd=get_vector,set_cmd=set_vector)
 ```
 Here, I've defined the get command simply as the output1 value. Perhaps you would rather define the get command as some kind of radius/length of the vector; that’s up to you!
+
+A very useful parameter to have is one that can measure time.
+```python
+import time
+def get_time():
+    return(time.time())
+timer=qc.Parameter(name='timer',label='time',unit='s',get_cmd=get_time)
+```
+
+It's also often nice to have a parameter that simply 'steps' without setting any instrument.
+```python
+def set_stepper(val):
+    0
+stepper=qc.Parameter(name='stepper',label='step',unit='number',set_cmd=set_stepper)
+```
+You can use this e.g. to monitor parameters as a function of time
+```
+timeloop=qc.Loop(stepper.sweep(0,1,num=101),delay=0.1).each(*station.measure())
+```
+# More complicated experiments
+Above, we saw that qcodes can automatically detect 1D and 2D datasets and plot them. If you want to go into the third dimensions, this is best done by using a python outer loop. Say we want to take 2D map of output1, output2 from above, run it multiple times, and plot the resistance.
+
+```python
+pp=qc.Plot()
+steps=[i*0.1 for i in range(11)]
+j=0
+for step in steps:
+    loop=qc.Loop(instrument.output1.sweep(-1,1,num=21),delay=0.01).each(*station.measure())
+    outerloop=qc.Loop(instrument.output2.sweep(-0.5,0.5,num=21),delay=0.1).each(loop)
+    data=outerloop.get_data_set(name='ImaginaryDevice Vout1(-1 1)V Vout2(-0.5 0.5) T=23.2K repeat={}'.format(j))
+    data.publisher=pp
+    pp.add(data.resistance,title='current',name='current',subplot=j)
+    outergateloop.run()
+    j=j+1
+```
