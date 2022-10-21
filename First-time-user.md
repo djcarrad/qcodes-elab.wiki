@@ -116,7 +116,7 @@ customparam=qc.Parameter(name='customparam',label='custom',unit='arbitary',get_c
 Since set and get can be pretty much anything, this method very flexible. One doesn't necessarily need to specify a set command, since not all parameters are inherently 'settable'. For example, imagine that input2 represented the voltage drop over a device; we could measure the resistance using:
 ```python
 def get_resistance():
-    return(instrument.input1()/current())
+    return(instrument.input2()/current())
 resistance=qc.Parameter(name='resistance',label='R',unit='Ohm',get_cmd=get_resistance)
 ```
 As an example with both set and get, we could move along a vector in the space of output1 and output2 by doing the following:
@@ -162,6 +162,6 @@ for step in steps:
     data=outerloop.get_data_set(name='ImaginaryDevice Vout1(-1 1)V Vout2(-0.5 0.5) T=23.2K repeat={}'.format(j))
     data.publisher=pp
     pp.add(data.resistance,title='current',name='current',subplot=j)
-    outergateloop.run()
+    outerloop.run()
     j=j+1
 ```
