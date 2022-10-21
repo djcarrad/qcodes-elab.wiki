@@ -107,3 +107,14 @@ loop_2d=qc.Loop(step_parameter.sweep(step_start,step_stop,num=step_num),delay=st
 data=loop_2d.get_data_set(name='{} {}({} {}){} {}({} {}){} with {}'.format(device_name,step_parameter.full_name,step_stop,step_start,step_parameter.unit,sweep_parameter.full_name,stop,start,sweep_parameter.unit,instrument_info))
 data
 ```
+After plotting, we can do two things; one, plot the linecuts from the 2D data, and two, export the data for InspectraGadget
+```python
+pp=qc.Plot()
+data.publisher=pp
+pp.add(data.li_a_demod0_X,subplot=0)
+pp.add(data.timer,title='time',name='time',subplot=1)
+
+loop_2d.run()
+for i in range(len(data.li_a_out0_amp_set)):
+    pp.add(data.li_a_out0_amp_set[i],data.timer[i],xlabel='amplitude',xunit='V',ylabel='time',yunit='s',subplot=2)
+```
