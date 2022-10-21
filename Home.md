@@ -149,11 +149,17 @@ BreakIf
 You can automatically stop the loop if you are worried about something dangerous happening. For example, if you are using a Keithley on the gate, and want to ensure leakage doesn’t get out of hand.
 
 ### Different kinds of sweeps
-In addition to the standard, linear sweep, there are two more sweep types: a logarithmic loop (useful for things such as frequency and in some cases temperature).
+In addition to the standard, linear sweep, there are three more sweep types. Firstly, returnsweep offers the possibility to return to the start value once the stop value is reached.
+```python
+loopdownup=qc.Loop(keithley.volt.returnloop(0,1,num=101),delay=0.1).each(*station.measure())
+```
+The above will return a loop with 201 steps, as the stop value is not repeated.
+
+Secondly, there is a logarithmic loop (useful for things such as frequency and in some cases temperature).
 ```python
 freqloop=qc.Loop(lockin.frequency.logsweep(0.01,1000,num=1001),delay=0.1).each(*station.measure())
 ```
-Secondly, there is arbsweep, where you can pass an arbitrary list of values for the instrument to sweep. 
+For everything else, there is arbsweep, where you can pass an arbitrary list of values for the instrument to sweep. 
 For example;
 ```python
 keithley.volt.arbsweep([i**2 for i in range (101)])
