@@ -12,6 +12,6 @@ In the following, we give a brief overview of the main features of qcodes. There
 
 The below graphic gives a rough conceptualisation of qcodes structure. The <span style="color:green">Station</span> contains <span style="color:blue">Instruments</span>, which each contain various Parameters can be measured and/or set. Parameters can be scaled, combined in any way and defined without instruments (e.g. time). The Data Set defines the independent parameter’s setpoints as a Loop, and collects measurements of the desired dependent parameters. Live plotting is supported internally, while complicated analysis and publication-quality plotting are better done with other tools.
 
-![qcodes diagram](https://user-images.githubusercontent.com/33693954/196423826-f4eea836-173e-410d-beb3-848058debf84.jpg)
+![qcodes diagram](https://user-images.githubusercontent.com/33693954/197179696-892d6083-114f-4371-8b3e-bc648193e82d.png)
 
 In the wiki pages on the right, you can explore how to learn about using qcodes as a first time user, and then follow on with a more detailed explanation of how we use qcodes-lab for complex measurements.
