@@ -15,7 +15,8 @@ from qcodes.instrument_drivers.ZI.ZIMFLI import ZIMFLI
 from qcodes.instrument_drivers.ZI.ZIMFLI_sync import syncLockins
 from qcodes.instrument_drivers.yokogawa.GS200 import GS200
 
-qc.data.data_set.DataSet.location_provider=qc.FormatLocation(fmt='data/#{counter}_{name}_{date}_{time}')
+qc.set_data_format('data/#{counter}_{name}_{date}_{time}')
+
 ```
 # Connect to instruments
 ```python
