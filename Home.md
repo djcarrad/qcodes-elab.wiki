@@ -1,5 +1,3 @@
-# Basics
-
 Qcodes is a python-based package for collecting data. It covers the three core aspects generally required to run an experiment:
 
 1)	Drivers for setting and reading parameters from instruments
