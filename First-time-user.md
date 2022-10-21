@@ -26,7 +26,7 @@ Finally, set the format and location for how data will be saved. This line is ki
 ```python
 qc.data.data_set.DataSet.location_provider=qc.FormatLocation(fmt='data/#{counter}_{name}_{date}_{time}')
 ```
-The dummy instrument has an output for providing a voltage, and two inputs for measuring voltages from the imaginary device. You can set the output with, e.g.
+The dummy instrument has two outputs for providing voltages, and two inputs for measuring voltages from the imaginary device. You can set the output with, e.g.
 ```python
 instrument.output(0.1)
 ```
@@ -49,13 +49,13 @@ station.set_measurement(instrument.input1,instrument.input2)
 ```
 Next, define a measurement loop, where an independent parameter is swept through a series of discrete values, and at each discrete value, all dependent parameters are measured.
 ```python
-loop=qc.Loop(instrument.output.sweep(0,1,num=101),delay=0.1).each(*station.measure())
+loop=qc.Loop(instrument.output1.sweep(0,1,num=101),delay=0.1).each(*station.measure())
 ```
 Within sweep, you define the start and end points for your sweep, as well as the step size. You can optionally define a number of points instead of the step size. Delay defines how long the measurement should wait between datapoints. This number should be twice as long as any integration or averaging time in your instruments. This is relevant if you are using e.g. a lock-in amplifier or a multimeter that uses averaging to provide better data. If you are only running dc measurements with no integration you can set `delay` to a small number.
 
 We then establish a dataset associated with the loop. Qcodes automatically detects the parameters, whether they are (in)dependent, their units, etc. You should provide a name for the dataset. Typically this will include the name of the device you are measuring, the sweeping parameter and range, and the values of anything else you might think is important.
 ```python
-data=loop.get_data_set(name='ImaginaryDevice Vout(0 0.1)V')
+data=loop.get_data_set(name='ImaginaryDevice Vout(0 0.1)V T=23.4K')
 print(data)
 ```
 
