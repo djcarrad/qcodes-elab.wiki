@@ -75,3 +75,5 @@ pp.add(data.instrument_input1,subplot=0)
 pp.add(data.instrument_input2,subplot=1)
 _=loop.run()
 ```
+
+# Other loop types
