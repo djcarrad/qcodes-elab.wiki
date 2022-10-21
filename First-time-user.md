@@ -149,19 +149,21 @@ You can use this e.g. to monitor parameters as a function of time
 timeloop=qc.Loop(stepper.sweep(0,1,num=101),delay=0.1).each(*station.measure())
 ```
 # More complicated experiments
-Above, we saw that qcodes can automatically detect 1D and 2D datasets and plot them. If you want to go into the third dimensions, this is best done by using a python outer loop. Say we want to take 2D map of output1, output2 from above, run it multiple times, and plot the resistance.
+Above, we saw that qcodes can automatically detect 1D and 2D datasets and plot them. If you want to go into the third dimensions, this is best done by using a python outer loop. Say we want to take 2D map of output1, output2 from above, run it multiple times, and plot the conductance in units of 2e2/h, the conductance quantum.
 
 ```python
-station.set_measurement(instrument.input1,instrument.input2,current,resistance)
+def get_conductance():
+    return(current()/(12906*instrument.input2()))
+conductance=qc.Parameter(name='conductance',label='G',unit='2e2/h',get_cmd=get_resistance)
+
+station.set_measurement(instrument.input1,instrument.input2,current,conductance)
 pp=qc.Plot()
-steps=[i*0.1 for i in range(11)]
-j=0
-for step in steps:
-    loop=qc.Loop(instrument.output1.sweep(-1,1,num=21),delay=0.01).each(*station.measure())
-    outerloop=qc.Loop(instrument.output2.sweep(-0.5,0.5,num=21),delay=0.1).each(loop)
+
+for j in range(5):
+    loop=qc.Loop(instrument.output1.sweep(-1,-0.5,num=21),delay=0.01).each(*station.measure())
+    outerloop=qc.Loop(instrument.output2.sweep(-0.5,-0.3,num=21),delay=0.1).each(loop)
     data=outerloop.get_data_set(name='ImaginaryDevice Vout1(-1 1)V Vout2(-0.5 0.5) T=23.2K repeat={}'.format(j))
     data.publisher=pp
-    pp.add(data.resistance,title='current',name='current',subplot=j)
+    pp.add(data.conductance,subplot=j)
     outerloop.run()
-    j=j+1
 ```
