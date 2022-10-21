@@ -42,7 +42,17 @@ or
 ```python
 instrument.input2()
 ```
+# Running an experiment
 Let's do a measurement to find out how the imaginary device is behaving. First, tell station we want to measure the two inputs.
 ```python
 station.set_measurement(instrument.input1,instrument.input2)
+```
+Next, define a measurement loop, where an independent parameter is swept through a series of discrete values, and at each discrete value, all dependent parameters are measured.
+```python
+loop=qc.Loop(instrument.output.sweep(0,1,num=101),delay=0.1).each(*station.measure())
+```
+
+```python
+data=loop.get_data_set(name='ImaginaryDevice Vout(0 0.1)V')
+print(data)
 ```
