@@ -97,9 +97,34 @@ _=outerloop.run()
 ```
 The plotting will automatically realise you are running a two-dimensional sweep and plot a colourmap. You can (as far as I know) infinitely embed loops, but plotting won’t work on >2D data sets for reasons of we are mere humans spatially confined to a pitiful three dimensional existence.
 
-# Custom parameters and more complicated experiments.
+# Custom parameters
 Imagine that in your experiment, you had used an external current pre-amplifier to convert a current into a voltage, and amplify it by 1e6 before feeding the signal to the instrument. This is a very common thing to do. However, so far all the data you have recorded on input1 has been in units of volts, and a factor of a million too large! Instead of correcting for this later, you can initialise a ScaledParameter to account for this
 ```python
 current=qc.ScaledParameter(instrument.input1,gain=1e-6,name='current',label='Current',unit='A')
 ```
-This new parameter can be added to station and measured just like the parameters belonging to instruments. 
+This new parameter can be added to station and measured just like the parameters belonging to instruments.
+
+If you want to do more than this, e.g. combine multiple parameters, or be able to set multiple parameters simultaneously, you can use qc.Parameter. Here, you must define a get command for reading and, optionally, a set comment. The general format is
+```python
+def set_customparam(value):
+    parameter1(value)
+    parameter2(value*scalefactor)
+def get_customparam():
+    return(parameter1())
+customparam=qc.Parameter(name='customparam',label='custom',unit='arbitary',get_cmd=get_customparam,set_cmd=set_customparam)
+```
+Since set and get can be pretty much anything, this method very flexible. One doesn't necessarily need to specify a set command, since not all parameters are inherently 'settable'. For example, imagine that input2 represented the voltage drop over a device; we could measure the resistance using:
+```python
+def get_resistance():
+    return(instrument.input1()/current())
+resistance=qc.Parameter(name='resistance',label='R',unit='Ohm',get_cmd=get_resistance)
+```
+As a final example, we could move along a vector in the space of output1 and output2 by doing the following:
+```python
+def set_vector(value):
+    instrument.output1(value+0.1)
+    instrument.output2(value*2.5+0.8)
+def get_vector():
+    return(instrument.output1())
+OutputVector=qc.Parameter(name='OutputVector',label='Vector',unit='V',get_cmd=get_vector,set_cmd=set_vector)
+```
