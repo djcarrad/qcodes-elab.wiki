@@ -149,7 +149,7 @@ You can use this e.g. to monitor parameters as a function of time
 timeloop=qc.Loop(stepper.sweep(0,1,num=101),delay=0.1).each(*station.measure())
 ```
 # More complicated experiments
-Above, we saw that qcodes can automatically detect 1D and 2D datasets and plot them. If you want to go into the third dimensions, this is best done by using a python outer loop. Say we want to take 2D map of output1, output2 from above, run it multiple times, and plot the conductance in units of 2e2/h, the conductance quantum.
+Above, we saw that qcodes can automatically detect 1D and 2D datasets and plot them. If you want to go into the third dimensions, this is best done by using a python outer loop. Say we want to take a 2D map of (output1, output2), run the loop multiple times, and plot the conductance in units of 2e2/h (i.e. the conductance quantum).
 
 ```python
 def get_conductance():
