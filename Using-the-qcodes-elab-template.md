@@ -107,7 +107,7 @@ loop_2d=qc.Loop(step_parameter.sweep(step_start,step_stop,num=step_num),delay=st
 data=loop_2d.get_data_set(name='{} {}({} {}){} {}({} {}){} with {}'.format(device_name,step_parameter.full_name,step_stop,step_start,step_parameter.unit,sweep_parameter.full_name,stop,start,sweep_parameter.unit,instrument_info))
 data
 ```
-After plotting, we can do two things; one, plot the linecuts from the 2D data, and two, export the data for InspectraGadget. Doing the latter automatically is highly recommended!!
+After plotting, we can do two things; one, plot the linecuts from the 2D data, and two, export the data for InspectraGadget. Doing the latter for all of your 2D traces is highly recommended!!
 ```python
 pp=qc.Plot()
 data.publisher=pp
