@@ -7,3 +7,42 @@ On your computer, create a folder for your measurements. If you're on a lab comp
 `jupyter notebook`)<br>
 
 Navigate to the desired folder, and start a new python notebook.
+
+# Initialising
+First, import qcodes and the DummyMeasurementInstrument driver for generating tutorial data
+```python
+import qcodes as qc
+from qcodes.tests.instrument_mocks import DummyMeasurementInstrument
+```
+Then, initialise the dummy instrument
+```python
+instrument=DummyMeasurementInstrument(name='instrument')
+```
+Initiate a 'station' with the instrument
+```python
+station=qc.Station(instrument)
+```
+Finally, set the format and location for how data will be saved. This line is kind of verbose but luckily you will likely never have to change it in your life.
+```python
+qc.data.data_set.DataSet.location_provider=qc.FormatLocation(fmt='data/#{counter}_{name}_{date}_{time}')
+```
+The dummy instrument has an output for providing a voltage, and two inputs for measuring voltages from the imaginary device. You can set the output with, e.g.
+```python
+instrument.output(0.1)
+```
+and read the value it is set to with
+```python
+instrument.output()
+```
+To measure the inputs, use
+```python
+instrument.input1()
+```
+or
+```python
+instrument.input2()
+```
+Let's do a measurement to find out how the imaginary device is behaving. First, tell station we want to measure the two inputs.
+```python
+station.set_measurement(instrument.input1,instrument.input2)
+```
