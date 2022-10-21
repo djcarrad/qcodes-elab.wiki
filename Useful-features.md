@@ -28,12 +28,16 @@ def waitfortemp(setpoint):
     while numpy.abs(temp-setpoint):
         print(temp)
         time.sleep(5)
-loop=qc.Loop(k1.volt.sweep(0,1,0.1),delay=0.1).each(qc.Task(waitfortemp(213),*station.measure())
+loop=qc.Loop(k1.volt.sweep(0,1,0.1),delay=0.1).each(qc.Task(waitfortemp(0.02),*station.measure())
 ```
+The measurement will start after the cryostat reaches 20 mK
 
 ## BreakIf
-You can automatically stop the loop if you are worried about something dangerous happening. For example, if you are using a Keithley on the gate, and want to ensure leakage doesn’t get out of hand.
-
+You can automatically stop the loop if you are worried about something dangerous happening. For example, if you are using a Keithley on the gate, and want to ensure leakage doesn’t get out of hand. On a lot of the Keithleys the lowest compliance limit is 10nA, but in a lot of situations even 1 or 2nA is too much.
+```python
+loop=qc.Loop(sweep_parameter.sweep(start,stop,num=num),delay=delay).each(*station.measure(),qc.BreakIf(lambda: k1.curr()>2e-9))
+```
+lambda is used to turn the statement `k1.curr()>2e-9` into a function with a Boolean output
 # Analysis
 Python has a rich array of tools for plotting and analysis. Matplotlib generates publication quality figures, packages such as scipy, lmfit and iminuit provide fitting and analysis tools.
 If you want to load some previously measured data, you can use 
