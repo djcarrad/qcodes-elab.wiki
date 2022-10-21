@@ -1,0 +1,65 @@
+# Different kinds of sweeps
+In addition to the standard, linear sweep, there are three more sweep types. Firstly, returnsweep offers the possibility to return to the start value once the stop value is reached.
+```python
+loopdownup=qc.Loop(keithley.volt.returnloop(0,1,num=101),delay=0.1).each(*station.measure())
+```
+The above will return a loop with 201 steps, as the stop value is not repeated.
+
+Secondly, there is a logarithmic loop (useful for things such as frequency and in some cases temperature).
+```python
+freqloop=qc.Loop(lockin.frequency.logsweep(0.01,1000,num=1001),delay=0.1).each(*station.measure())
+```
+For everything else, there is arbsweep, where you can pass an arbitrary list of values for the instrument to sweep. 
+For example;
+```python
+keithley.volt.arbsweep([i**2 for i in range (101)])
+```
+or
+```python 
+keithley.volt.arbsweep([1,0.08,0.5,0.66,0.45,0.456,1.11])
+```
+Another usecase for arbsweep could be sweeps with regions of low and high data point densities. For example if you know the location of narrow peaks, you might want to create a list with a high density of data points around those points, while moving quickly between them
+
+# Other features in Loop
+## Tasks
+Within loops, you can also perform qc.Tasks, which is a method for introducing arbitrary functions/scripts into the loop. For example, you could wait until your setup has reached a certain temperature before running the experiment using
+```python
+def waitfortemp(setpoint):
+    while numpy.abs(temp-setpoint):
+        print(temp)
+        time.sleep(5)
+loop=qc.Loop(k1.volt.sweep(0,1,0.1),delay=0.1).each(qc.Task(waitfortemp(213),*station.measure())
+```
+
+## BreakIf
+You can automatically stop the loop if you are worried about something dangerous happening. For example, if you are using a Keithley on the gate, and want to ensure leakage doesn’t get out of hand.
+
+# Analysis
+Python has a rich array of tools for plotting and analysis. Matplotlib generates publication quality figures, packages such as scipy, lmfit and iminuit provide fitting and analysis tools.
+If you want to load some previously measured data, you can use 
+```python
+qc.load_data_num(number, datafolder="data")
+```
+Number is a string in the format used, i.e. if it’s three digits, you need to use three digits e.g.
+```python
+data=qc.load_data_num(‘123’) or data=qc.load_data_num(‘002’)
+```
+
+For loading multiple data files, use
+```python
+qc.load_data_nums(listofnumbers,datafolder=”data”)
+```
+e.g.
+```python
+datafiles=qc.load_data_nums([‘002’,’123’,’436’,’020’]) 
+```
+
+When imported into qcodes, you can use data.*param_name* to load the values of a specific parameter. These are actually all stored in a dictionary under data.arrays, which means you can easily pull the names, units, etc using the standard dictionary tools
+data.metadata contains the metadata saved by station. Again it’s a dictionary, which you can dive into and pull out the parameters regarding the instruments, loop information, etc.
+
+You can also convert the data to a format suitable for InspectraGadget (launchable from taskbar). InspectraGadget expects only three columns of data, so is not quite compatible with the dictionary format of the qcodes dataset.
+```python
+from qcodes.plots.analysis_tools import IGconvert
+IGconvert(listofnumbers,z_param='camp1_conductance',x_param='default',y_param='default',datafolder='data',exportfolder="inspectragadget")
+```
+This function essentially calls qc.load_data_nums, and then dumps the chosen x,y and z columns into a .dat file with the same name as the dataset. The x and y parameters default to the two dependent parameters in the dataset. 
