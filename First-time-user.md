@@ -56,3 +56,11 @@ loop=qc.Loop(instrument.output.sweep(0,1,num=101),delay=0.1).each(*station.measu
 data=loop.get_data_set(name='ImaginaryDevice Vout(0 0.1)V')
 print(data)
 ```
+
+```python
+pp=qc.Plot()
+data.publisher=pp
+pp.add(data.instrument_input1,subplot=0)
+pp.add(data.instrument_input2,subplot=1)
+_=loop.run()
+```
