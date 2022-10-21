@@ -102,7 +102,7 @@ Imagine that in your experiment, you had used an external current pre-amplifier 
 ```python
 current=qc.ScaledParameter(instrument.input1,gain=1e-6,name='current',label='Current',unit='A')
 ```
-This new parameter can be added to station and measured just like the parameters belonging to instruments.
+This new parameter can be added to station and measured just like the parameters belonging to instruments. The reason for formalising something as seemingly simple as multiplication is that, as we see here, you may need to also change the name and units of the parameter from e.g. a voltage to a current.
 
 If you want to do more than this, e.g. combine multiple parameters, or be able to set multiple parameters simultaneously, you can use qc.Parameter. Here, you must define a get command for reading and, optionally, a set comment. The general format is
 ```python
