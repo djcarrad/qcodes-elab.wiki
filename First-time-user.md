@@ -128,3 +128,4 @@ def get_vector():
     return(instrument.output1())
 OutputVector=qc.Parameter(name='OutputVector',label='Vector',unit='V',get_cmd=get_vector,set_cmd=set_vector)
 ```
+Here, I've defined the get command simply as the output1 value. Perhaps you would rather define the get command as some kind of radius/length of the vector; that’s up to you!
