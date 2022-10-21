@@ -162,7 +162,7 @@ pp=qc.Plot()
 for j in range(5):
     loop=qc.Loop(instrument.output1.sweep(-1,-0.5,num=21),delay=0.01).each(*station.measure())
     outerloop=qc.Loop(instrument.output2.sweep(-0.5,-0.3,num=21),delay=0.1).each(loop)
-    data=outerloop.get_data_set(name='ImaginaryDevice Vout1(-1 1)V Vout2(-0.5 0.5) T=23.2K repeat={}'.format(j))
+    data=outerloop.get_data_set(name='ImaginaryDevice Vout1(-1 -0.5)V Vout2(-0.5 -0.3) T=23.2K repeat={}'.format(j))
     data.publisher=pp
     pp.add(data.conductance,subplot=j)
     outerloop.run()
