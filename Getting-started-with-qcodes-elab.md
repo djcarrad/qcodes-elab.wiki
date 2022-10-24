@@ -1,4 +1,5 @@
-If it's your first time using qcodes, you can quickly get an idea of the main features in this tutorial.
+If it's your first time using qcodes, you can quickly get an idea of the main features in this tutorial. As a reference, the below graphic gives a rough conceptualisation of qcodes structure. The Station contains Instruments, which each contain various Parameters that can be measured and/or set. Parameters can be scaled, combined in any way and defined without instruments (e.g. time). The Data Set defines the independent parameter’s setpoints as a Loop, and collects measurements of the desired dependent parameters from Station. Station also sends important metadata to the DataSet. Live plotting is supported internally, while complicated analysis and publication-quality plotting are better done with other tools.
+![qcodes diagram](https://user-images.githubusercontent.com/33693954/197501666-e8e6e684-58b1-46de-9de4-a51eb859fc67.png)
 
 # Setting up
 On your computer, create a folder for your measurements. If you're on a lab computer, this should be a folder in the pre-established Measurements folder, with your name. You might like to make a sub-folder with something like 'qcodes testing'. On the lab computers, you can open Jupyter Notebook from the taskbar.<br>
