@@ -62,9 +62,9 @@ Next, define a measurement loop, where an independent parameter is swept through
 ```python
 loop=qc.Loop(instrument.output1.sweep(0,1,num=101),delay=0.1).each(*station.measure())
 ```
-Sweep takes start and end points for your sweep, as well as either the step size or the number of steps. That is, you can either use `parameter.sweep(start,stop,step)` or `parameter.sweep(start,stop,num=num)`. Delay defines how long the measurement should wait between datapoints. This number should be twice as long as any integration or averaging time in your instruments. This is relevant if you are using e.g. a lock-in amplifier or a multimeter that uses averaging to provide better data. If you are only running dc measurements with no integration you can set `delay` to a small number.
+Sweep takes start and end points for your sweep, as well as either the step size or the number of steps. That is, you can either use `parameter.sweep(start,stop,step)` or `parameter.sweep(start,stop,num=num)`. Delay defines how long the measurement should wait between datapoints. This number should be twice as long as any integration or averaging time in your instruments. This is relevant if you are using e.g. a lock-in amplifier or a multimeter that uses averaging. If you are only running dc measurements with no integration/averaging you can set `delay` to a small number.
 
-We then establish a dataset associated with the loop. Qcodes automatically detects the parameters, whether they are (in)dependent, their units, etc. You should provide a name for the dataset. Typically this will include the name of the device you are measuring, the sweeping parameter and range, and the values of anything else you might think is important.
+We then establish a dataset associated with the loop. Qcodes automatically detects the parameters, whether they are (in)dependent, their units, etc. You only need to provide a name for the dataset. Typically this will include the name of the device you are measuring, the sweeping parameter and range, and the values of anything else you might think is important.
 ```python
 data=loop.get_data_set(name='ImaginaryDevice Vout(0 0.1)V T=23.4K')
 print(data)
