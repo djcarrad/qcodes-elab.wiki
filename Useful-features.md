@@ -18,7 +18,8 @@ e.g.
 datafiles=qc.load_data_nums([‘002’,’123’,’436’,’020’]) 
 ```
 
-When imported into qcodes, you can use data.*param_name* to load the values of a specific parameter. These are actually all stored in a dictionary under data.arrays, which means you can easily pull the names, units, etc using the standard [python dictionary](https://docs.python.org/3/tutorial/datastructures.html#dictionaries) tools
+When imported into qcodes, you can use data.*param_name* to load the values of a specific parameter. These are actually all stored in a dictionary under data.arrays, which means you can easily pull the names, units, etc using the standard [python dictionary](https://docs.python.org/3/tutorial/datastructures.html#dictionaries) tools.
+
 data.metadata contains the metadata saved by station. **This is extremely useful, and basically the entire point of defining a station in the first place**. It contains, among other things, *the value of every single parameter of every single instrument declared in station when the measurement started*. Did you forget which lock-in frequency you were using? Did you make a mistake in the filename and write the wrong sweep range? Don't worry! data.metadata contains ALL this information and more. Go have a look! Again it’s a dictionary, which you can dive into and pull out the parameters regarding the instruments, loop information, etc.
 
 You can also convert the data to a format suitable for InspectraGadget (launchable from taskbar). InspectraGadget expects only three columns of data, so is not quite compatible with the dictionary format of the qcodes dataset.
