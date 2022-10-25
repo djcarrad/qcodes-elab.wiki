@@ -1,3 +1,39 @@
+# Loading data and analysis
+Python has a rich array of tools for plotting and analysis. Matplotlib generates publication quality figures, packages such as scipy, lmfit and iminuit provide fitting and analysis tools.
+If you want to load some previously measured data, you can use 
+```python
+qc.load_data_num(number, datafolder="data")
+```
+Number is a string in the format used, i.e. if it’s three digits, you need to use three digits e.g.
+```python
+data=qc.load_data_num(‘123’) or data=qc.load_data_num(‘002’)
+```
+
+For loading multiple data files, use
+```python
+qc.load_data_nums(listofnumbers,datafolder=”data”)
+```
+e.g.
+```python
+datafiles=qc.load_data_nums([‘002’,’123’,’436’,’020’]) 
+```
+
+When imported into qcodes, you can use data.*param_name* to load the values of a specific parameter. These are actually all stored in a dictionary under data.arrays, which means you can easily pull the names, units, etc using the standard [python dictionary](https://docs.python.org/3/tutorial/datastructures.html#dictionaries) tools
+data.metadata contains the metadata saved by station. **This is extremely useful, and basically the entire point of defining a station in the first place**. It contains, among other things, *the value of every single parameter of every single instrument declared in station when the measurement started*. Did you forget which lock-in frequency you were using? Did you make a mistake in the filename and write the wrong sweep range? Don't worry! data.metadata contains ALL this information and more. Go have a look! Again it’s a dictionary, which you can dive into and pull out the parameters regarding the instruments, loop information, etc.
+
+You can also convert the data to a format suitable for InspectraGadget (launchable from taskbar). InspectraGadget expects only three columns of data, so is not quite compatible with the dictionary format of the qcodes dataset.
+```python
+from qcodes.plots.analysis_tools import IGconvert
+IGconvert(listofnumbers,z_param='conductance',x_param='default',y_param='default',datafolder='data',exportfolder="inspectragadget")
+```
+This function essentially calls qc.load_data_nums, and then dumps the chosen x,y and z columns into a .dat file with the same name as the dataset. The x and y parameters default to the two dependent parameters in the dataset.
+
+If your data is already loaded, then use IGexport:
+```python
+from qcodes.plots.analysis_tools import IGexport
+def IGexport(data,z_param='conductance',x_param='default',y_param='default',exportfolder="inspectragadget"):
+```
+
 # Different kinds of sweeps
 In addition to the standard, linear sweep, there are three more sweep types. Firstly, returnsweep offers the possibility to return to the start value once the stop value is reached.
 ```python
@@ -38,32 +74,3 @@ You can automatically stop the loop if you are worried about something dangerous
 loop=qc.Loop(sweep_parameter.sweep(start,stop,num=num),delay=delay).each(*station.measure(),qc.BreakIf(lambda: k1.curr()>2e-9))
 ```
 lambda is used to turn the statement `k1.curr()>2e-9` into a function with a Boolean output
-# Analysis
-Python has a rich array of tools for plotting and analysis. Matplotlib generates publication quality figures, packages such as scipy, lmfit and iminuit provide fitting and analysis tools.
-If you want to load some previously measured data, you can use 
-```python
-qc.load_data_num(number, datafolder="data")
-```
-Number is a string in the format used, i.e. if it’s three digits, you need to use three digits e.g.
-```python
-data=qc.load_data_num(‘123’) or data=qc.load_data_num(‘002’)
-```
-
-For loading multiple data files, use
-```python
-qc.load_data_nums(listofnumbers,datafolder=”data”)
-```
-e.g.
-```python
-datafiles=qc.load_data_nums([‘002’,’123’,’436’,’020’]) 
-```
-
-When imported into qcodes, you can use data.*param_name* to load the values of a specific parameter. These are actually all stored in a dictionary under data.arrays, which means you can easily pull the names, units, etc using the standard dictionary tools
-data.metadata contains the metadata saved by station. Again it’s a dictionary, which you can dive into and pull out the parameters regarding the instruments, loop information, etc.
-
-You can also convert the data to a format suitable for InspectraGadget (launchable from taskbar). InspectraGadget expects only three columns of data, so is not quite compatible with the dictionary format of the qcodes dataset.
-```python
-from qcodes.plots.analysis_tools import IGconvert
-IGconvert(listofnumbers,z_param='camp1_conductance',x_param='default',y_param='default',datafolder='data',exportfolder="inspectragadget")
-```
-This function essentially calls qc.load_data_nums, and then dumps the chosen x,y and z columns into a .dat file with the same name as the dataset. The x and y parameters default to the two dependent parameters in the dataset. 
