@@ -23,6 +23,7 @@ Initiate a 'station' with the instrument
 ```python
 station=qc.Station(instrument)
 ```
+In general, station should contain all the instruments connected to your setup. If you have any custom parameters (which we discuss later), they should also be included.
 Finally, set the format and location for how data will be saved. 
 ```python
 qc.set_data_format('data/#{counter}_{name}_{date}_{time}')
