@@ -80,6 +80,8 @@ pp.add(data.instrument_input2,subplot=1)
 _=loop.run()
 ```
 
+This should open a plotting window (check the taskbar or use alt+tab to find it if it doesn't automatically pop up on top) and show the ongoing experiment. After the loop is finished running, there will be a data and metadata data file in the data/*loopname* folder. Open them up and have a look! For information about how to load these files, refer to 'Useful Functions' on this wiki.
+
 # 2D Loops and plotting
 If you have two independent variables, you can embed the original loop within an outer loop.
 ```python
