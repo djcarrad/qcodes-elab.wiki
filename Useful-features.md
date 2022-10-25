@@ -1,4 +1,4 @@
-# Loading data and analysis
+# Data loading and analysis
 Python has a rich array of tools for plotting and analysis. Matplotlib generates publication quality figures, packages such as scipy, lmfit and iminuit provide fitting and analysis tools.
 If you want to load some previously measured data, you can use 
 ```python
