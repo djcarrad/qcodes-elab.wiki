@@ -32,7 +32,7 @@ This function essentially calls qc.load_data_nums, and then dumps the chosen x,y
 If your data is already loaded, then use IGexport:
 ```python
 from qcodes.plots.analysis_tools import IGexport
-def IGexport(data,z_param='conductance',x_param='default',y_param='default',exportfolder="inspectragadget"):
+IGexport(data,z_param='conductance',x_param='default',y_param='default',exportfolder="inspectragadget")
 ```
 
 # Different kinds of sweeps
