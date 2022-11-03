@@ -179,3 +179,5 @@ for j in range(5):
     pp.add(data.conductance,subplot=j)
     outerloop.run()
 ```
+
+Notice how you can grab the grey title bar of each subplot to rearrange them as you like. You can zoom in and out with the mousewheel, and reset to view by clicking the small 'A' in the bottom left corner. You can choose a different colour colourscale by right-clicking, and you can adjust the max/min colours, and the value for particular colours.
