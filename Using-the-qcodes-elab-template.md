@@ -42,10 +42,6 @@ def set_stepper(val):
     0
 stepper=qc.Parameter(name='stepper',label='step',unit='',set_cmd=set_stepper)
 
-def get_time():
-    return(time.time())
-timer=qc.Parameter(name='timer',label='time',unit='s',get_cmd=get_time)
-
 station=qc.Station(li_a,li_hf,keith,yoko,timer,stepper,cond2pt)
 ```
 Define custom functions
@@ -60,7 +56,7 @@ def device_move(devicename,end_gate,steps=100):
 ## Single loop
 This is the same as the single loop from the beginner tutorial, but we lay things out nicely and automate things like naming the loop at the start point for the sweep, which will help avoid mistakes.
 ```python
-station.set_measurement(timer,li_a.demod0_X,li_a.demod0_Y)
+station.set_measurement(li_a.demod0_X,li_a.demod0_Y)
 
 device_name='test'
 instrument_info='test'
