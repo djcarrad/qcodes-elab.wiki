@@ -72,7 +72,7 @@ print(data)
 ```
 You will notice at this stage, that a 'timer' parameter has been included by default. This timer will record the time elapsed since the measurement started.
 
-Finally, we want to make a plot window
+To run live plotting, we want to make a plot window
 ```python
 pp=qc.Plot()
 ```
@@ -80,13 +80,13 @@ tell the data it should be plotted in that plot window
 ```python
 data.publisher=pp
 ```
+define specifically what we want to plot, and plot different parameters in different plot windows. If you only include one parameter, plotting will assume this is the independent parameter to plot on the y-axis.
 ```python
-define specifically what we want to plot, and plot different parameters in different plot windows
 pp.add(data.instrument_input1,subplot=0)
 pp.add(data.instrument_input2,subplot=1)
 pp.add(data.timer,subplot=2)
 ```
-and then run the loop.
+Finally, you can run the loop.
 ```python
 _=loop.run()
 ```
@@ -156,7 +156,10 @@ You can use this e.g. to monitor parameters as a function of time
 ```
 timeloop=qc.Loop(stepper.sweep(0,1,num=101),delay=0.1).each(*station.measure())
 ```
-When plotting, you can specify the x-axis
+When plotting, you can specify the x-axis as time using, e.g.
+```python
+pp.add(data.timer,data.instrument_input1,subplot=0)
+```
 # More complicated experiments
 Above, we saw that qcodes can automatically detect 1D and 2D datasets and plot them. If you want to go into the third dimensions, this is best done by using a python outer loop. Say we want to take a 2D map of (output1, output2), run the loop multiple times, and plot the conductance in units of 2e2/h (i.e. the conductance quantum).
 
