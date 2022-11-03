@@ -70,16 +70,26 @@ We then establish a dataset associated with the loop. Qcodes automatically detec
 data=loop.get_data_set(name='ImaginaryDevice Vout(0 0.1)V T=23.4K')
 print(data)
 ```
+You will notice at this stage, that a 'timer' parameter has been included by default. This timer will record the time elapsed since the measurement started.
 
-Finally, we want to make a plot window, put various parameters in various subplots, and run the measurement.
+Finally, we want to make a plot window
 ```python
 pp=qc.Plot()
+```
+tell the data it should be plotted in that plot window
+```python
 data.publisher=pp
+```
+```python
+define specifically what we want to plot, and plot different parameters in different plot windows
 pp.add(data.instrument_input1,subplot=0)
 pp.add(data.instrument_input2,subplot=1)
+pp.add(data.timer,subplot=2)
+```
+and then run the loop.
+```python
 _=loop.run()
 ```
-
 This should open a plotting window (check the taskbar or use alt+tab to find it if it doesn't automatically pop up on top) and show the ongoing experiment. After the loop is finished running, there will be a data and metadata data file in the data/*loopname* folder. Open them up and have a look! For information about how to load these files, refer to the 'Useful features' page on this wiki.
 
 # 2D Loops and plotting
@@ -136,14 +146,6 @@ OutputVector=qc.Parameter(name='OutputVector',label='Vector',unit='V',get_cmd=ge
 ```
 Here, I've defined the get command simply as the output1 value. Perhaps you would rather define the get command as some kind of radius/length of the vector; that’s up to you!
 
-A very useful parameter to have is one that can measure time.
-```python
-import time
-def get_time():
-    return(time.time())
-timer=qc.Parameter(name='timer',label='time',unit='s',get_cmd=get_time)
-```
-
 It's also often nice to have a parameter that simply 'steps' without setting any instrument.
 ```python
 def set_stepper(val):
@@ -154,6 +156,7 @@ You can use this e.g. to monitor parameters as a function of time
 ```
 timeloop=qc.Loop(stepper.sweep(0,1,num=101),delay=0.1).each(*station.measure())
 ```
+When plotting, you can specify the x-axis
 # More complicated experiments
 Above, we saw that qcodes can automatically detect 1D and 2D datasets and plot them. If you want to go into the third dimensions, this is best done by using a python outer loop. Say we want to take a 2D map of (output1, output2), run the loop multiple times, and plot the conductance in units of 2e2/h (i.e. the conductance quantum).
 
