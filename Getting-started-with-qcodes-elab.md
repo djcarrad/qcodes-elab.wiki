@@ -70,7 +70,7 @@ We then establish a dataset associated with the loop. Qcodes automatically detec
 data=loop.get_data_set(name='ImaginaryDevice Vout(0 0.1)V T=23.4K')
 print(data)
 ```
-You will notice at this stage, that a 'timer' parameter has been included by default. This timer will record the time elapsed since the measurement started.
+The dataset contains the independent parameter, output1, listed as type 'setpoint', and the two inputs listed as 'measured'. In addition, a 'timer' parameter has been included by default. The timer records the time elapsed since the measurement started.
 
 To run live plotting, we want to make a plot window
 ```python
