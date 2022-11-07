@@ -1,15 +1,15 @@
 # Moving an instrument without taking data
 Sometimes you want to sweep an instrument quickly to a setpoint without going through the trouble of taking data. For this you can use
 ```python
-qc.device_move(param_name,end_value,steps=100,step_time=0.03)
+qc.param_move(param_name,end_value,steps=100,step_time=0.03)
 ```
 for example
 ```python
-qc.device_move(k2400.volt,-1,steps=500,step_time=0.05)
+qc.param_move(k2400.volt,-1,steps=500,step_time=0.05)
 ```
 or if you are happy with the default step number and time, simply
 ```python
-qc.device_move(k2400.volt,-0.25)
+qc.param_move(k2400.volt,-0.25)
 ```
 # Data loading and analysis
 Python has a rich array of tools for plotting and analysis. Matplotlib generates publication quality figures, packages such as scipy, lmfit and iminuit provide fitting and analysis tools.
