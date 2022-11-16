@@ -1,13 +1,21 @@
 ```python
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib import cm
+
 plt.rcParams["font.family"] = "Arial"
 plt.rcParams['axes.linewidth'] = 1.5
 font_size=10
 label_size=10
-
-fig, (ax1, cax)=plt.subplots(nrows=1,ncols=2,figsize=(8,4),dpi=300,gridspec_kw={'width_ratios':[1,0.02]}) #This allows us better control over the colourbar. Note you can then 'easily' generalise this to more subplots (see below)
+```
+The below creates a colourplot with colourbar.
+```python
+fig, (ax1, cax)=plt.subplots(nrows=1,ncols=2,figsize=(8,4),dpi=300,gridspec_kw={'width_ratios':[1,0.02]}) #This allows us better control over the colourbar.
 fig.tight_layout(h_pad=None, w_pad=-2)
-
-sdbs=ax1.pcolormesh(data.qdac_ch01_v_set_1[0],data.magnet_z_field_set,data.resistance_1_7, cmap='hot', vmin=0,vmax=1000)
+x=data.qdac_ch01_v_set_1[0]
+y=data.magnet_z_field_set
+z=data.resistance_1_7
+sdbs=ax1.pcolormesh(x,y,z, cmap='hot')#define lower and upper colours vmin=0,vmax=1000)
 fig.colorbar(sdbs, cax=cax, orientation='vertical')
 
 cax.yaxis.set_ticks_position('right')
