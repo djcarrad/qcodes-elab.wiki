@@ -8,6 +8,14 @@ plt.rcParams['axes.linewidth'] = 1.5
 font_size=10
 label_size=10
 ```
+If you want to plot inline:
+```python
+%matplotlib inline
+```
+for the pop-out window with fancy controls
+```python
+%matplotlib qt
+```
 The below creates a colourplot with colourbar.
 ```python
 fig, (ax1, cax)=plt.subplots(nrows=1,ncols=2,figsize=(8,4),dpi=300,gridspec_kw={'width_ratios':[1,0.02]}) #This allows us better control over the colourbar.
