@@ -67,7 +67,7 @@ stop=0.1
 num=101
 delay=0.1
 
-loop=qc.Loop(sweep_parameter.returnsweep(start,stop,num=num),delay=delay).each(*station.measure())
+loop=qc.Loop(sweep_parameter.returnsweep(start,stop,num=num),delay=delay)
 
 data=loop.get_data_set(name='{} {}({} {}){} with {}'.format(device_name,sweep_parameter.full_name,start,stop,sweep_parameter.unit,instrument_info))
 data
@@ -98,7 +98,7 @@ step_stop=1
 step_num=10
 step_delay=0.1
 
-loop=qc.Loop(sweep_parameter.sweep(start,stop,num=num),delay=delay).each(*station.measure())
+loop=qc.Loop(sweep_parameter.sweep(start,stop,num=num),delay=delay)
 loop_2d=qc.Loop(step_parameter.sweep(step_start,step_stop,num=step_num),delay=step_delay).each(loop)
 
 data=loop_2d.get_data_set(name='{} {}({} {}){} {}({} {}){} with {}'.format(device_name,step_parameter.full_name,step_stop,step_start,step_parameter.unit,sweep_parameter.full_name,stop,start,sweep_parameter.unit,instrument_info))
