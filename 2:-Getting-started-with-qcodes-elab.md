@@ -59,9 +59,9 @@ Let's do a measurement to find out how the imaginary device is behaving. First, 
 ```python
 station.set_measurement(instrument.input1,instrument.input2)
 ```
-Next, define a measurement loop, where an independent parameter is swept through a series of discrete values.
+Next, define a measurement loop, where an independent parameter is swept through a series of discrete values. At each setpoint, we want to measure the parameters defined in station.set_measurement
 ```python
-loop=qc.Loop(instrument.output1.sweep(0,1,num=101),delay=0.1)
+loop=qc.Loop(instrument.output1.sweep(0,1,num=101),delay=0.1).each(*station.measure())
 ```
 Sweep takes start and end points for your sweep, as well as either the step size or the number of steps. That is, you can either use `parameter.sweep(start,stop,step)` or `parameter.sweep(start,stop,num=num)`. Delay defines how long the measurement should wait between datapoints. This number should be at least twice as long as any integration or averaging time in your instruments. This is relevant if you are using e.g. a lock-in amplifier or a multimeter that uses averaging. If you are only running dc measurements with no integration/averaging you can set `delay` to a small number.
 
@@ -95,7 +95,7 @@ This should open a plotting window (check the taskbar or use alt+tab to find it 
 # 2D Loops and plotting
 If you have two independent variables, you can embed the original loop within an outer loop.
 ```python
-loop=qc.Loop(instrument.output1.sweep(-1,1,num=21),delay=0.01)
+loop=qc.Loop(instrument.output1.sweep(-1,1,num=21),delay=0.01).each(*station.measure())
 outerloop=qc.Loop(instrument.output2.sweep(-0.5,0.5,num=21),delay=0.1).each(loop)
 ```
 
@@ -154,7 +154,7 @@ stepper=qc.Parameter(name='stepper',label='step',unit='number',set_cmd=set_stepp
 ```
 You can use this e.g. to monitor parameters as a function of time
 ```
-timeloop=qc.Loop(stepper.sweep(0,1,num=101),delay=0.1)
+timeloop=qc.Loop(stepper.sweep(0,1,num=101),delay=0.1).each(*station.measure())
 ```
 When plotting, you can specify the x-axis as time using, e.g.
 ```python
@@ -172,7 +172,7 @@ station.set_measurement(instrument.input1,instrument.input2,current,conductance)
 pp=qc.Plot()
 
 for j in range(5):
-    loop=qc.Loop(instrument.output1.sweep(-1,-0.5,num=21),delay=0.01)
+    loop=qc.Loop(instrument.output1.sweep(-1,-0.5,num=21),delay=0.01).each(*station.measure())
     outerloop=qc.Loop(instrument.output2.sweep(-0.5,-0.3,num=21),delay=0.1).each(loop)
     data=outerloop.get_data_set(name='ImaginaryDevice Vout1(-1 -0.5)V Vout2(-0.5 -0.3) T=23.2K repeat={}'.format(j))
     data.publisher=pp
