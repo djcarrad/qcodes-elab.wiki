@@ -42,7 +42,14 @@ def set_stepper(val):
     0
 stepper=qc.Parameter(name='stepper',label='step',unit='',set_cmd=set_stepper)
 
-station=qc.Station()
+station=qc.Station(add_variables=globals())
+```
+Note in the above we use the special 'add_variables' property of Station. This checks all defined variables in the current session, and if they are an Instrument or Parameter, they get added to the station. If you later connect to an instrument and do not want to redefine the station you can use
+```python
+station.add_component()
+```
+or
+```python
 station.auto_add(globals())
 ```
 Define custom functions
