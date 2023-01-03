@@ -86,6 +86,10 @@ pp.add(data.instrument_input1,subplot=0)
 pp.add(data.instrument_input2,subplot=1)
 pp.add(data.timer,subplot=2)
 ```
+Here you could also use the faster, but less flexible
+```python
+pp.add_multiple(data.instrument_input1,data.instrument_input2,data.timer)
+```
 Finally, you can run the loop.
 ```python
 _=loop.run()
