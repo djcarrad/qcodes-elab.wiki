@@ -42,7 +42,8 @@ def set_stepper(val):
     0
 stepper=qc.Parameter(name='stepper',label='step',unit='',set_cmd=set_stepper)
 
-station=qc.Station(li_a,li_hf,keith,yoko,timer,stepper,cond2pt)
+station=qc.Station()
+station.auto_add(globals())
 ```
 Define custom functions
 ```python
