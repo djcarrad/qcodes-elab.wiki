@@ -52,15 +52,7 @@ or
 ```python
 station.auto_add(globals())
 ```
-Define custom functions
-```python
-def device_move(devicename,end_gate,steps=100):
-    start_gate = devicename()
-    for i in range(0,steps+1):
-        devicename(start_gate + (end_gate - start_gate)/steps * i)
-        #print(start_gate + (end_gate - start_gate)/gate_points * i)
-        time.sleep(0.01)
-```
+
 ## Single loop
 This is the same as the single loop from the beginner tutorial, but we lay things out nicely and automate things like naming the loop at the start point for the sweep, which will help avoid mistakes.
 ```python
