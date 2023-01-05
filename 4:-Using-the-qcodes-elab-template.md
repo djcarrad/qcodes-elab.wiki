@@ -15,7 +15,8 @@ from qcodes.instrument_drivers.ZI.ZIMFLI import ZIMFLI
 from qcodes.instrument_drivers.ZI.ZIMFLI_sync import syncLockins
 from qcodes.instrument_drivers.yokogawa.GS200 import GS200
 
-qc.set_data_format('data/#{counter}_{name}_{date}_{time}')
+# Tell qcodes where to save data, relative to the folder containing this notebook.
+qc.set_data_folder('data')
 
 ```
 # Connect to instruments
