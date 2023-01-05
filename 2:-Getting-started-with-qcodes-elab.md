@@ -24,12 +24,10 @@ Initiate a 'station' with the instrument
 station=qc.Station(instrument)
 ```
 In general, station should contain all the instruments connected to your setup. If you have any custom parameters (which we discuss later), they should also be included.
-Finally, set the format and location for how data will be saved. 
+Finally, tell qcodes the folder where data will be saved, relative to the location of the jupyter notbook. 
 ```python
-qc.set_data_format('data/#{counter}_{name}_{date}_{time}')
+qc.set_data_folder('data')
 ```
-Here, data will be saved in the data folder. The counter, date and time fields will be populated automatically. The name will be given manually later.
-
 The dummy instrument has two outputs for providing voltages, and two inputs for measuring voltages from the imaginary device. You can set the output with, e.g.
 ```python
 instrument.output1(0.1)
@@ -70,7 +68,7 @@ We then establish a dataset associated with the loop. Qcodes automatically detec
 data=loop.get_data_set(name='ImaginaryDevice Vout(0 0.1)V T=23.4K')
 print(data)
 ```
-The dataset contains the independent parameter, output1, listed as type 'setpoint', and the two inputs listed as 'measured'. In addition, a 'timer' parameter has been included by default. The timer records the time elapsed since the measurement started.
+The dataset contains the independent parameter, output1, listed as type 'setpoint', and the two inputs listed as 'measured'. In addition, a 'timer' parameter has been included by default. The timer records the time elapsed since the measurement started. Note that the date and time are automatically included in the name, and each dataset will receive a unique number: these are all important requirements for responsible data collection.
 
 To run live plotting, we want to make a plot window
 ```python
