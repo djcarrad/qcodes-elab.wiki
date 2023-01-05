@@ -1,6 +1,6 @@
 The following assumes you have been through the 'Getting started with qcodes-elab' tutorial, and understand the basics of connecting instruments, setting up a measurement, defining custom parameters and plotting. This document provides more of a best practice guide for doing experiments in a way that limits common pitfalls.
 
-# Import typical packages, set format for data saving
+# Import typical packages, set folder for data saving
 ```python
 import time
 import qcodes as qc
