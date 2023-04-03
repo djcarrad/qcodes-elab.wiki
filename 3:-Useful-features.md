@@ -13,7 +13,8 @@ qc.param_move(k2400.volt,-0.25)
 ```
 # Data loading and analysis
 Python has a rich array of tools for plotting and analysis. Matplotlib generates publication quality figures, packages such as scipy, lmfit and iminuit provide fitting and analysis tools.
-If you want to load some previously measured data, you can use 
+
+To load previously measured data, use 
 ```python
 qc.load_data_num(number, datafolder="data")
 ```
@@ -31,7 +32,9 @@ e.g.
 datafiles=qc.load_data_nums([‘002’,’123’,’436’,’020’]) 
 ```
 
-When imported into qcodes, you can use data.*param_name* to load the values of a specific parameter. These are actually all stored in a dictionary under data.arrays, which means you can easily pull the names, units, etc using the standard [python dictionary](https://docs.python.org/3/tutorial/datastructures.html#dictionaries) tools.
+(Note: if plotting on your own computer, and don't want the full-featured qcodes, you may want to try https://github.com/djcarrad/qcodes-loader, which only contains components necessary for loading data into notebooks)
+
+When imported into the notebook, you can use data.*param_name* to load the values of a specific parameter. These are actually all stored in a dictionary under data.arrays, which means you can easily pull the names, units, etc using the standard [python dictionary](https://docs.python.org/3/tutorial/datastructures.html#dictionaries) tools.
 
 data.metadata contains the metadata saved by station. **This is extremely useful, and basically the entire point of defining a station in the first place**. It contains, among other things, *the value of every single parameter of every single instrument declared in station when the measurement started*. Did you forget which lock-in frequency you were using? Did you make a mistake in the filename and write the wrong sweep range? Don't worry! data.metadata contains ALL this information and more. Go have a look! Again it’s a dictionary, which you can dive into and pull out the parameters regarding the instruments, loop information, etc.
 
