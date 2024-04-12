@@ -6,7 +6,7 @@ As of 10/12/2022, latest versions of all packages required by qcodes are working
 
 Ipykernel must be version 6.9 if plot windows should stay open when restarting the kernel. Documentation is non-existent so this would be very hard to fix as far as I can tell.
 
-Changes: 
+Changes since forking from qcodes 0.1.11: 
 
 •	Added station.measure() to easily pass measurement parameters to the loop. If no parameters specified, defaults to station.default_measurement, with the parameters defined earlier in station.set_measurement(). Replaces measure_parameters
 
