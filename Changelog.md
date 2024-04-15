@@ -42,9 +42,7 @@ e.g. pp.add_multiple(data.qdac_ch34_i,data.qdac_ch35_i)
 
 •	Put all the multiplexer features into qcodes.wrappers.dags.multiplexer. Small downside: one must now include qdac as an argument in all the functions.
 
-•	Generalised the multiplexer functions to be a qcodes instrument, which can operate a multiplexer controlled by in principle ANY arbitrary set of voltage sources. Supports setting an output as a parameter, and addressing an element as a function. Located at qcodes.wrappers.dags.multiplexer_instrument
-
-•	Introduce a couple of ‘fast’ multiplexer functions that use get_latest instead of get. The qdac output value is therefore read from memory, not the instrument; much faster. These are yet to be incorporated into the instrument.
+•	Generalised the multiplexer functions to be a qcodes instrument, which can operate a multiplexer controlled by in principle ANY arbitrary set of voltage sources. Supports setting an output as a parameter, and addressing an element as a function. Located at qcodes.wrappers.dags.multiplexer_instrument. For parameter output() and function mpx_element, get_latest is used instead of get to speed up. Not rigorously tested!!!
 
 •	ZI, Kepco and mercuryiPS_120 instrument drivers moved from wrappers to relevant sub-folders of instrument_drivers
 
