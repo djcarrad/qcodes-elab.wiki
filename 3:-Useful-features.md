@@ -22,11 +22,11 @@ Number can be a string or an integer. e.g.
 ```python
 data=qc.load_data_num(123) or data=qc.load_data_num(‘2’)
 ```
-If the folder your data is in isn't just 'data', you can use the datafolder argument, otherwise you can exclude it. Likewise you can exclude the delimiter argument if '_' appears after the number in your data file names. Otherwise, you need to specify it.
-
+If the folder your data is in isn't just 'data', you can use the datafolder argument. Likewise, if underscore ('_') doesn't appear after the number in your data file names, you need to specify what does.
 ```python
 data=qc.load_data_num(123,datafolder='magneticfielddata',delimiter=' ')
 ```
+But for most cases, you can simply exclude datafolder and delimiter
 
 For loading multiple data files, use
 ```python
