@@ -26,7 +26,7 @@ If the folder your data is in isn't just 'data', you can use the datafolder argu
 ```python
 data=qc.load_data_num(123,datafolder='magneticfielddata',delimiter=' ')
 ```
-But for most cases, you can simply exclude datafolder and delimiter
+But for most cases, you can simply exclude datafolder and delimiter to use the default values.
 
 For loading multiple data files, use
 ```python
