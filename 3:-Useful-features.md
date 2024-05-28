@@ -16,20 +16,24 @@ Python has a rich array of tools for plotting and analysis. Matplotlib generates
 
 To load previously measured data, use 
 ```python
-qc.load_data_num(number, datafolder="data")
+qc.load_data_num(number, datafolder="data",delimiter='_')
 ```
-Number is a string in the format used, i.e. if it’s three digits, you need to use three digits e.g.
+Number can be a string or an integer. e.g.
 ```python
-data=qc.load_data_num(‘123’) or data=qc.load_data_num(‘002’)
+data=qc.load_data_num(123) or data=qc.load_data_num(‘2’)
 ```
-
+You can exclude the datafolder argument if your folder is just 'data', and the delimiter argument if '_' appears after the number in your data file names.
 For loading multiple data files, use
 ```python
-qc.load_data_nums(listofnumbers,datafolder=”data”)
+qc.load_data_nums(listofnumbers,datafolder=”data”,delimiter='_')
 ```
 e.g.
 ```python
-datafiles=qc.load_data_nums([‘002’,’123’,’436’,’020’]) 
+datafiles=qc.load_data_nums([2,123,436,020]) 
+```
+or even
+```python
+datafiles=qc.load_data_nums(x*2+12 for x in range(4)) 
 ```
 
 (Note: if plotting on your own computer, and don't want the full-featured qcodes, you may want to try https://github.com/djcarrad/qcodes-loader, which only contains components necessary for loading data into notebooks)
