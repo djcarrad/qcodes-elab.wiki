@@ -53,6 +53,10 @@ or
 ```python
 station.auto_add(globals())
 ```
+If you want to remove an instrument or a parameter, use
+```python
+station.remove_component()
+```
 
 ## Single loop
 This is the same as the single loop from the beginner tutorial, but we lay things out nicely and automate things like naming the loop at the start point for the sweep, which will help avoid mistakes.
