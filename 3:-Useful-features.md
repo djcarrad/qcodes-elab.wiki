@@ -105,11 +105,11 @@ lambda is used to turn the statement `k1.curr()>2e-9` into a function with a Boo
 After making a loop and activating it using .get_data_set, you can ask for a time estimate. Currently only works for loops with up to two layers, i.e. 1D loops or 2D loops with any number of inner loops.
 ```python
 loop.time_estimate()
-```python
+```
 If you are expecting extra delays due to e.g. a magnet sweeping, you can specify it
 ```python
 loop.time_estimate(extra_delay=[x,y])
-```python
+```
 extra_delay should be an array with the same dimension as the loop, i.e. either [x] or [x,y]
 
 Communication time is automatically accounted for through station.communication_time()
