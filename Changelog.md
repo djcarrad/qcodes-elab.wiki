@@ -13,15 +13,21 @@ Changes since forking from qcodes 0.1.11:
 •	Added station.auto_add(variables=globals(),add_instruments=True,add_parameters=True) to automatically add all instruments and parameters already declared to the station. Also added ability to automatically add instruments and parameters when station is declared:
 station=qc.Station(add_variables=globals())
 
+•	Introduce station.communication_time(measurement_num) to estimate communication time. Returns the number of measurements specified so one can e.g. take the average, std dev, whatever.
+
+•	Add loop.time_estimate(extra_delay=[0.1,0.02]) for 1D and 2D loops. Includes station.communication_time() in the estimate. Extra delays can be included if you expect it due to e.g. the magnet sweep rate.
+
 •	Elapsed time measurement is now included by default. It is first defined in station, unless one uses station=qc.Station(inc_timer=False), and is included in default_measurement as the final parameter. The clock gets restarted when loop.run() gets executed, inside ActiveLoop._run_loop()
+
+•	tqdm is now used to provide a progress bar under loop.run(). Set progress_bar=False to hide. 
 
 •	Add logsweep, arbsweep and returnsweep to Parameter. Now you can sweep parameters in a logarithmic way, or pass an arbitrary list of values for the instrument to sweep. E.g. where you would have used keithley.volt.sweep(0,1,num=101) can now use keithley.volt.logsweep(0.01,1,num=101) or keithley.volt.arbsweep([i*2 for i in range (101)]) or keithley.volt.arbsweep([1,0.08,0.5,0.66,0.45,0.456,1.11])
 You can also automatically do a return sweep; 
 keithley.volt.returnsweep(0,10,num=101) sweeps from 0 to 10 and back again, with 201 steps
 
 •	Made load_data_num and load_data_nums so that a single or multiple data sets can be loaded by number alone, e.g:
-data=qcodes.load_data_num(‘001’)
-datasets=qcodes.load_data_nums([‘001’,’002’,’005’,’101’])
+data=qcodes.load_data_num(1)
+datasets=qcodes.load_data_nums([1,2,5,101])
 
 •	Qplot (Merlin plotting) is now included in qcodes: e.g. pp=qcodes.Plot()
 
