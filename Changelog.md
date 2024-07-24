@@ -56,13 +56,13 @@ e.g. pp.add_multiple(data.qdac_ch34_i,data.qdac_ch35_i)
 
 •	Started a new file plots.analysis_tools.py that can contain useful functions. The first being a tool to convert from qcodes data to 3-column data for use in inspectra gadget. e.g. from qcodes.plots.analysis_tools import IGconvert
 
-•	Jupyter lab, notebook and inspectra gadget launch from taskbar in qcodes environment
-
-•	Changed setup.py to automatically install pyqtgraph, jupyter, matplotlib, PyQt5, serial, ipykernel==6.9 and pyvisa
+•	Changed setup.py to automatically install pyqtgraph, jupyter, matplotlib, PyQt5, tqdm, serial, ipykernel==6.9 and pyvisa
 
 •	Ported over instrument.visa from the current qcodes such that it works with qcodes-elab, and qcodes-elab can talk properly to visa instruments
 
 •	Made qcodes-loader package that facilitates loading and converting to IG without having to install all of qcodes.
+
+•	Implement a backup_location in DataSet to prevent instances where another program tries to exclusively access files/folders stopping the measurement. Can specify backup_location when creating a new data set, otherwise the default path is used on Windows, C:/Users/*USER*/AppData/Local/qcodes-elab/data_backup. 
 
 
 
