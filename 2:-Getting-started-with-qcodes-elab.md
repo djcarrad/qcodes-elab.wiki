@@ -61,7 +61,13 @@ Next, define a measurement loop, where an independent parameter is swept through
 ```python
 loop=qc.Loop(instrument.output1.sweep(0,1,num=101),delay=0.1).each(*station.measure())
 ```
-Sweep takes start and end points for your sweep, as well as either the step size or the number of steps. That is, you can either use `parameter.sweep(start,stop,step)` or `parameter.sweep(start,stop,num=num)`. Delay defines how long the measurement should wait between datapoints. This number should be at least twice as long as any integration or averaging time in your instruments. This is relevant if you are using e.g. a lock-in amplifier or a multimeter that uses averaging. If you are only running dc measurements with no integration/averaging you can set `delay` to a small number.
+In short, a loop does:
+1) Set the next value in the sweep
+2) Wait for the length of the delay time
+3) Perform the actions defined in each -- in this case measure the two parameters defined in station.set_measurement()
+
+In more detail:
+Sweep takes start and end points for your sweep, as well as either the step size or the number of steps. That is, you can either use `parameter.sweep(start,stop,step)` or `parameter.sweep(start,stop,num=num)`. Delay defines how long the measurement should wait between setting the next value in the sweep and performing the action(s) in each -- in this case performing a measurement. The delay should be at least twice as long as any integration or averaging time in your instruments. This is relevant if you are using e.g. a lock-in amplifier or a multimeter that uses averaging.
 
 We then establish a dataset associated with the loop. Qcodes automatically detects the parameters you wish to measure from station.set_measurement, and the set parameters from the loop. You only need to provide a name for the dataset. Typically this will include the name of the device you are measuring, the sweeping parameter and range, and the values of anything else you might think is important.
 ```python
