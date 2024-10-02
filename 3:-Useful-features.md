@@ -101,7 +101,7 @@ loop=qc.Loop(sweep_parameter.sweep(start,stop,num=num),delay=delay).each(*statio
 ```
 lambda is used to turn the statement `k1.curr()>2e-9` into a function with a Boolean output. You can also include BreakIf directly in the station.set_measurement(). You can also use 'or', 'and', etc
 ```python
-station.set_measurement(triton.MC,keith1.curr,keith2.curr,qc.BreakIf(lambda: np.abs(k1.curr())>2e-9 or np.abs(k2.curr())>1e-9))
+station.set_measurement(keith1.curr,keith2.curr,qc.BreakIf(lambda: np.abs(k1.curr())>2e-9 or np.abs(k2.curr())>1e-9))
 ```
 If the loop gets broken during loop.run(), loop.was_broken turns True. You can use this fact to automatically do something smart in the case of the loop breaking.
 ```python
