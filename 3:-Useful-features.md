@@ -99,8 +99,16 @@ You can automatically stop the loop if you are worried about something dangerous
 ```python
 loop=qc.Loop(sweep_parameter.sweep(start,stop,num=num),delay=delay).each(*station.measure(),qc.BreakIf(lambda: k1.curr()>2e-9))
 ```
-lambda is used to turn the statement `k1.curr()>2e-9` into a function with a Boolean output
-
+lambda is used to turn the statement `k1.curr()>2e-9` into a function with a Boolean output. You can also include BreakIf directly in the station.set_measurement(). You can also use 'or', 'and', etc
+```python
+station.set_measurement(triton.MC,keith1.curr,keith2.curr,qc.BreakIf(lambda: np.abs(k1.curr())>2e-9 or np.abs(k2.curr())>1e-9))
+```
+If the loop gets broken during loop.run(), loop.was_broken turns True. You can use this fact to automatically do something smart in the case of the loop breaking.
+```python
+loop.run()
+if loop.was_broken:
+    qc.param_move(keith.volt,0)
+```
 ## time_estimate
 After making a loop and activating it using .get_data_set, you can ask for a time estimate. Currently only works for loops with up to two layers, i.e. 1D loops or 2D loops with any number of inner loops.
 ```python
