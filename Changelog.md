@@ -50,6 +50,8 @@ e.g. pp.add_multiple(data.qdac_ch34_i,data.qdac_ch35_i)
 
 •	Generalised the multiplexer functions to be a qcodes instrument, which can operate a multiplexer controlled by in principle ANY arbitrary set of voltage sources. Supports setting an output as a parameter, and addressing an element as a function. Located at qcodes.wrappers.dags.multiplexer_instrument. For parameter output() and function mpx_element, get_latest is used instead of get to speed up. Not rigorously tested!!!
 
+•	Default naming of array items (parameters) in datasets generated from loops with multiple subloops is simplified. The subloop index only is appended to the parameter name, and the measurement order is neglected. Included as a 'try', with the 'except' being the previous behaviour, so should not introduce problems for more complicated/unforseen situations. 
+
 •	ZI, Kepco and mercuryiPS_120 instrument drivers moved from wrappers to relevant sub-folders of instrument_drivers
 
 •	Changed yokogawa.GS200 driver to use ‘volt’ and ‘curr’ instead of ‘voltage’ and ‘current’ to match the Keithley drivers.
@@ -68,10 +70,6 @@ e.g. pp.add_multiple(data.qdac_ch34_i,data.qdac_ch35_i)
 
 To do:
 •	Driver for nanovoltmeter
-
-•	Add loop.time_estimate, which would, in addition to the delay times, include station.measure to estimate the communication time
-
-•	Better implementation of time remaining. Put it in the plot window somehow? Using elapsed time?
 
 •	Find out about api generation. Can it be automatic?
 
