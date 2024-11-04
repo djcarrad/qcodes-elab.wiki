@@ -80,9 +80,23 @@ or
 ```python 
 keithley.volt.arbsweep([1,0.08,0.5,0.66,0.45,0.456,1.11])
 ```
-Another usecase for arbsweep could be sweeps with regions of low and high data point densities. For example if you know the location of narrow peaks, you might want to create a list with a high density of data points around those points, while moving quickly between them
+Another usecase for arbsweep could be sweeps with regions of low and high data point densities. For example if you know the location of narrow peaks, you might want to create a list with a high density of data points around those points, while moving quickly between them.
+
+
 #Sweeping multiple parameters
-MultiParameterWrapper enables easily setting, getting and sweeping multiple parameters. Use: multi=qc.MultiParameterWrapper((parameter1,parameter2,parameter3),name='multi') loop=qc.Loop(multi.sweep(start_vals=[A,B,C],stop_vals=[X,Y,Z],num=101),delay=0.1).each(*station.measure()) In a loop, the setpoints will run from 0 to num-1. However, the parameters declared in MultiParameterWrapper will automatically be measured at every setpoint.
+MultiParameterWrapper enables easily setting, getting and sweeping multiple parameters. To define a multiparameter: 
+```python
+multi=qc.MultiParameterWrapper((parameter1,parameter2,parameter3),name='multi') 
+```
+you can get as usual with multi(), which will return the values for all of the parameters. To set, you must provide the same number of values as the number of parameters, e.g. multi((0.1,490))
+
+To use it in a loop is just like for the standard Parameter:
+```python
+loop=qc.Loop(multi.sweep(start_vals=[A,B,C],stop_vals=[X,Y,Z],num=101),delay=0.1).each(*station.measure()) 
+```
+
+In a loop, the setpoints will run from 0 to num-1. However, the parameters declared in MultiParameterWrapper will automatically be measured at every setpoint.
+
 # Other features in Loop
 ## Tasks
 Within loops, you can also perform qc.Tasks, which is a method for introducing arbitrary functions/scripts into the loop. For example, you could wait until your setup has reached a certain temperature before running the experiment using
