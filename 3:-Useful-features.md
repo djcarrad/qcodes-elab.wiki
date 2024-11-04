@@ -83,7 +83,7 @@ keithley.volt.arbsweep([1,0.08,0.5,0.66,0.45,0.456,1.11])
 Another usecase for arbsweep could be sweeps with regions of low and high data point densities. For example if you know the location of narrow peaks, you might want to create a list with a high density of data points around those points, while moving quickly between them.
 
 
-#Sweeping multiple parameters
+# Sweeping multiple parameters
 MultiParameterWrapper enables easily setting, getting and sweeping multiple parameters. To define a multiparameter: 
 ```python
 multi=qc.MultiParameterWrapper((parameter1,parameter2,parameter3),name='multi') 
