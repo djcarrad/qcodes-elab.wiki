@@ -122,7 +122,7 @@ If the loop gets broken during loop.run(), loop.was_broken turns True. You can u
 ```python
 loop.run()
 if loop.was_broken:
-    qc.param_move(keith.volt,0)
+    keith.volt.move(0)
 ```
 ## time_estimate
 After making a loop and activating it using .get_data_set, you can ask for a time estimate. Currently only works for loops with up to two layers, i.e. 1D loops or 2D loops with any number of inner loops.
