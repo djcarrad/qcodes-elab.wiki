@@ -1,15 +1,15 @@
 # Moving an instrument without taking data
-Sometimes you want to sweep an instrument quickly to a setpoint without going through the trouble of taking data. For this you can use
+Sometimes you want to sweep a parameter, e.g. a voltage to a setpoint without taking data. For this you can use
 ```python
-qc.param_move(param_name,end_value,steps=100,step_time=0.03)
+parameter.move(end_value,steps=101,step_time=0.05)
 ```
 for example
 ```python
-qc.param_move(k2400.volt,-1,steps=500,step_time=0.05)
+k2400.volt.move(-1,steps=500,step_time=0.05)
 ```
 or if you are happy with the default step number and time, simply
 ```python
-qc.param_move(k2400.volt,-0.25)
+k2400.volt.move(-0.25)
 ```
 # Data loading and analysis
 Python has a rich array of tools for plotting and analysis. Matplotlib generates publication quality figures, packages such as scipy, lmfit and iminuit provide fitting and analysis tools.
@@ -81,7 +81,8 @@ or
 keithley.volt.arbsweep([1,0.08,0.5,0.66,0.45,0.456,1.11])
 ```
 Another usecase for arbsweep could be sweeps with regions of low and high data point densities. For example if you know the location of narrow peaks, you might want to create a list with a high density of data points around those points, while moving quickly between them
-
+#Sweeping multiple parameters
+MultiParameterWrapper enables easily setting, getting and sweeping multiple parameters. Use: multi=qc.MultiParameterWrapper((parameter1,parameter2,parameter3),name='multi') loop=qc.Loop(multi.sweep(start_vals=[A,B,C],stop_vals=[X,Y,Z],num=101),delay=0.1).each(*station.measure()) In a loop, the setpoints will run from 0 to num-1. However, the parameters declared in MultiParameterWrapper will automatically be measured at every setpoint.
 # Other features in Loop
 ## Tasks
 Within loops, you can also perform qc.Tasks, which is a method for introducing arbitrary functions/scripts into the loop. For example, you could wait until your setup has reached a certain temperature before running the experiment using
