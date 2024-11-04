@@ -25,6 +25,11 @@ station=qc.Station(add_variables=globals())
 You can also automatically do a return sweep; 
 keithley.volt.returnsweep(0,10,num=101) sweeps from 0 to 10 and back again, with 201 steps
 
+•	MultiParameterWrapper class to enable easily setting, getting and sweeping multiple parameters. Use:
+multi=qc.MultiParameterWrapper((parameter1,parameter2,parameter3),name='multi')
+loop=qc.Loop(multi.sweep(start_vals=[A,B,C],stop_vals=[X,Y,Z],num=101),delay=0.1).each(*station.measure())
+In a loop, the setpoints will run from 0 to num-1. However, the parameters declared in MultiParameterWrapper will automatically be measured at every setpoint. 
+
 •	Made load_data_num and load_data_nums so that a single or multiple data sets can be loaded by number alone, e.g:
 data=qcodes.load_data_num(1)
 datasets=qcodes.load_data_nums([1,2,5,101])
@@ -35,6 +40,8 @@ datasets=qcodes.load_data_nums([1,2,5,101])
 e.g. pp.add_multiple(data.qdac_ch34_i,data.qdac_ch35_i)
 
 •	param_move(param_name,end_value,steps=100,step_time=0.03) now included in loops (previously called ‘device_move’). Can use qc.param_move
+
+•	Even better: parameter.move(end_value,steps=101,step_time=0.05) now a function of Parameter.
 
 •	Fixed qplot to work with newest versions of pyqtplot and PyQt5. Only issue is gridlines behaving strangely. 
 
