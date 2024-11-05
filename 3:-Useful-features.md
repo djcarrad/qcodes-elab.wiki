@@ -104,7 +104,7 @@ multi.move((0,0.1,4.5),steps=101,step_time=0.03)
 multi.move((0,0.1,4.5))
 multi.move(0)
 ```
-If you provide a single value, all parameters will be moved to that single value. The parameters move sequentially, not simultaneously (as for sweep)
+If you provide a single value, all parameters will be moved to that single value. The parameters move sequentially, not simultaneously (in contrast to sweep where they move 'simultaneously')
 
 # Other features in Loop
 ## Tasks
