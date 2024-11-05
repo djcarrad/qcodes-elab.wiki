@@ -1,7 +1,7 @@
 # Moving an instrument without taking data
 Sometimes you want to sweep a parameter, e.g. a voltage to a setpoint without taking data. For this you can use
 ```python
-parameter.move(end_value,steps=101,step_time=0.05)
+parameter.move(end_value,steps=101,step_time=0.03)
 ```
 for example
 ```python
@@ -90,12 +90,21 @@ multi=qc.MultiParameterWrapper((parameter1,parameter2,parameter3),name='multi')
 ```
 you can get as usual with multi(), which will return the values for all of the parameters. To set, you must provide the same number of values as the number of parameters, e.g. multi((0.1,490))
 
-To use it in a loop is just like for the standard Parameter:
+To use it in a loop is just like for the standard Parameter except with multiple start and stop values corresponding to each parameter within wrapper:
 ```python
-loop=qc.Loop(multi.sweep(start_vals=[A,B,C],stop_vals=[X,Y,Z],num=101),delay=0.1).each(*station.measure()) 
+loop=qc.Loop(multi.sweep(start_vals=(A,B,C),stop_vals=(X,Y,Z),num=101),delay=0.1).each(*station.measure()) 
 ```
 
 In a loop, the setpoints will run from 0 to num-1. However, the parameters declared in MultiParameterWrapper will automatically be measured at every setpoint.
+
+One can also move the parameters directly
+
+```python
+multi.move((0,0.1,4.5),steps=101,step_time=0.03)
+multi.move((0,0.1,4.5))
+multi.move(0)
+```
+If you provide a single value, all parameters will be moved to that single value.
 
 # Other features in Loop
 ## Tasks
