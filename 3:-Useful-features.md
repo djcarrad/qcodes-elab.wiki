@@ -88,14 +88,17 @@ MultiParameterWrapper enables easily setting, getting and sweeping multiple para
 ```python
 multi=qc.MultiParameterWrapper((parameter1,parameter2,parameter3),name='multi') 
 ```
-you can get as usual with multi(), which will return the values for all of the parameters. To set, you must provide the same number of values as the number of parameters, e.g. multi((0.1,490))
+you can get as usual with multi(), which will return the values for all of the parameters. To set, you can either provide the same number of values as the number of parameters, e.g. multi((0.1,490)), or a single value to set all contained parameters to the same value, e.g. multi(0)
 
-To use it in a loop is just like for the standard Parameter except with multiple start and stop values corresponding to each parameter within wrapper:
+To use it in a loop is just like for the standard Parameter except with multiple start and stop values corresponding to each parameter:
 ```python
 loop=qc.Loop(multi.sweep(start_vals=(A,B,C),stop_vals=(X,Y,Z),num=101),delay=0.1).each(*station.measure()) 
 ```
-
-In a loop, the setpoints will run from 0 to num-1. However, the parameters declared in MultiParameterWrapper will automatically be measured at every setpoint.
+or if you want to sweep all contained parameters across the same values just provide a single value to each of start and stop.
+```python
+loop=qc.Loop(multi.sweep(start_vals=X,stop_vals=Y,num=101),delay=0.1).each(*station.measure()) 
+```
+In the case that each parameter is sweeping different values, the resulting data.multi array will contain values from 0 to num-1, not the specified setpoints!! However, the parameters declared in MultiParameterWrapper will automatically be measured, meaning you will always know what the parameters were really doing, and can of course plot them.
 
 One can also move the parameters directly
 
