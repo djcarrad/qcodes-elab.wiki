@@ -41,8 +41,6 @@ or even
 datafiles=qc.load_data_nums(x*2+12 for x in range(4)) 
 ```
 
-(Note: if plotting on your own computer, and don't want the full-featured qcodes, you may want to try https://github.com/djcarrad/qcodes-loader, which only contains components necessary for loading data into notebooks)
-
 When imported into the notebook, you can use data.*param_name* to load the values of a specific parameter. These are actually all stored in a dictionary under data.arrays, which means you can easily pull the names, units, etc using the standard [python dictionary](https://docs.python.org/3/tutorial/datastructures.html#dictionaries) tools.
 
 data.metadata contains the metadata saved by station. **This is extremely useful, and basically the entire point of defining a station in the first place**. It contains, among other things, *the value of every single parameter of every single instrument declared in station when the measurement started*. Did you forget which lock-in frequency you were using? Did you make a mistake in the filename and write the wrong sweep range? Don't worry! data.metadata contains ALL this information and more. Go have a look! Again it’s a dictionary, which you can dive into and pull out the parameters regarding the instruments, loop information, etc.
