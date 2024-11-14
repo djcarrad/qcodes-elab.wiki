@@ -47,19 +47,6 @@ When imported into the notebook, you can use data.*param_name* to load the value
 
 data.metadata contains the metadata saved by station. **This is extremely useful, and basically the entire point of defining a station in the first place**. It contains, among other things, *the value of every single parameter of every single instrument declared in station when the measurement started*. Did you forget which lock-in frequency you were using? Did you make a mistake in the filename and write the wrong sweep range? Don't worry! data.metadata contains ALL this information and more. Go have a look! Again it’s a dictionary, which you can dive into and pull out the parameters regarding the instruments, loop information, etc.
 
-You can also convert the data to a format suitable for InspectraGadget (launchable from taskbar). InspectraGadget expects only three columns of data, so is not quite compatible with the dictionary format of the qcodes dataset.
-```python
-from qcodes.plots.analysis_tools import IGconvert
-IGconvert(listofnumbers,z_param='conductance',x_param='default',y_param='default',datafolder='data',exportfolder="inspectragadget")
-```
-This function essentially calls qc.load_data_nums, and then dumps the chosen x,y and z columns into a .dat file with the same name as the dataset. The x and y parameters default to the two dependent parameters in the dataset.
-
-If your data is already loaded, then use IGexport:
-```python
-from qcodes.plots.analysis_tools import IGexport
-IGexport(data,z_param='conductance',x_param='default',y_param='default',exportfolder="inspectragadget")
-```
-
 # Different kinds of sweeps
 In addition to the standard, linear sweep, there are three more sweep types. Firstly, returnsweep offers the possibility to return to the start value once the stop value is reached.
 ```python
