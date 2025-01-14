@@ -99,12 +99,12 @@ If you provide a single value, all parameters will be moved to that single value
 Within loops, you can also perform qc.Tasks, which is a method for introducing arbitrary functions/scripts into the loop. For example, you could wait until your setup has reached a certain temperature before running the experiment using
 ```python
 def waitfortemp(setpoint):
-    while numpy.abs(temp-setpoint):
+    while numpy.abs(temp-setpoint)>0.01:
         print(temp)
         time.sleep(5)
-loop=qc.Loop(k1.volt.sweep(0,1,0.1),delay=0.1).each(qc.Task(waitfortemp(0.02),*station.measure())
+loop=qc.Loop(k1.volt.sweep(0,1,0.1),delay=0.1).each(qc.Task(waitfortemp,0.02),*station.measure())
 ```
-The measurement will start after the cryostat reaches 20 mK
+The measurement will start after the cryostat reaches 20 mK. Note how arguments to the functions within Task are passed: qc.Task(waitfortemp,0.02), not qc.Task(waitfortemp(0.02)). If the function accepts no arguments, i.e. def func_with_no_args():, simply write qc.Task(func_with_no_args)
 
 ## BreakIf
 You can automatically stop the loop if you are worried about something dangerous happening. For example, if you are using a Keithley on the gate, and want to ensure leakage doesn’t get out of hand. On a lot of the Keithleys the lowest compliance limit is 10nA, but in a lot of situations even 1 or 2nA is too much.
