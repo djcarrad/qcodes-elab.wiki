@@ -45,6 +45,18 @@ When imported into the notebook, you can use data.*param_name* to load the value
 
 data.metadata contains the metadata saved by station. **This is extremely useful, and basically the entire point of defining a station in the first place**. It contains, among other things, *the value of every single parameter of every single instrument declared in station when the measurement started*. Did you forget which lock-in frequency you were using? Did you make a mistake in the filename and write the wrong sweep range? Don't worry! data.metadata contains ALL this information and more. Go have a look! Again it’s a dictionary, which you can dive into and pull out the parameters regarding the instruments, loop information, etc.
 
+# Checking which instruments are connected
+Sometimes it's not obvious which instruments are where, what their addresses are, etc. For this you can use
+```python
+qc.listVISAinstruments():
+```
+This will list the VISA instruments connected to the computer. If any instruments communicate with a baudrate other than 9600, they won't be listed by default, but you can include the baudrates you expect when calling the function. 
+```python
+qc.listVISAinstruments(baudrates=[4800,14400]):
+```
+If you don't know what baudrate to expect, try baudrates='standard' or baudrates='all', which automatically checks the baudrates supported by NI.
+https://www.ni.com/en/support/documentation/supplemental/18/serial-baud-rates-supported-by-ni-visa.html
+
 # Different kinds of sweeps
 In addition to the standard, linear sweep, there are three more sweep types. Firstly, returnsweep offers the possibility to return to the start value once the stop value is reached.
 ```python
