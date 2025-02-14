@@ -145,3 +145,7 @@ loop.time_estimate(extra_delay=[x,y])
 extra_delay should be an array with the same dimension as the loop, i.e. either [x] or [x,y]
 
 Communication time is automatically accounted for through station.communication_time()
+
+
+# Backup location for data saving
+During a loop, data is generated and stored in memory at each point. The data in memory is saved to file only periodically (default every 5 seconds). If another program takes control of the data file at that time, and makes it read only, data saving will fail. However, by default qcodes uses a backup location for storing data if the primary location becomes unwritable. By default it is C:/Users/<your user name>/AppData/Local/qcodes-elab/data_backup. If you wish to use another location, you can specify it for each dataset by feeding backup_location=<your preferred location> to loop.get_data_set() or new_data(). Alternatively, you can set the location globally for the current session (i.e. need to redefine if kernel restarts) by qcodes.config['core']['backup_location']=<your preferred location>
