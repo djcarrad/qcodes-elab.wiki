@@ -150,10 +150,7 @@ Communication time is automatically accounted for through station.communication_
 In principle, parameters support any data type. However, for saving into the dataset, the datatypes can only be float (default) or string. Further, setpoints in loops can only be floats. The basic reason is that numpy arrays are strict about datatypes; each array can only contain one type.
 
 ## Measuring strings
-Measurement of strings into datasets is supported, but requires a bit of a work around.
-
-First, you must define a qc.Parameter that has the property data_type=str
-
+Measurement of strings into datasets is supported, but requires that the underlying parameter is explicitly declared as having data_type=str
 ```python
 def get_string():
     *do something*
