@@ -146,6 +146,30 @@ extra_delay should be an array with the same dimension as the loop, i.e. either 
 
 Communication time is automatically accounted for through station.communication_time()
 
+# Data Types
+In principle, parameters support any data type. However, for saving into the dataset, the datatypes can only be float (default) or string. Further, setpoints in loops can only be floats. The basic reason is that numpy arrays are strict about datatypes; each array can only contain one type.
+
+## Measuring strings
+Measurement of strings into datasets is supported, but requires a bit of a work around.
+
+First, you must define a qc.Parameter that has the property data_type=str
+
+```python
+def get_string():
+    *do something*
+    return *the result of something*
+
+def set_string(val)
+    *set something to val*
+
+string_param=qc.Parameter(name='string_param',label='String Param',unit='',set_cmd=set_string,get_cmd=get_string,data_type=str)
+```
+string_param can then be included in station.set_measurement.
+
+In most instrument drivers, the data_type is not explicitly written. This may change in the future. However, one can always do the following to pre-existing parameters as a temporary fix
+```python
+instrument.parameter.data_type=str
+``` 
 
 # Backup location for data saving
 During a loop, data is generated and stored in memory at each point. The data in memory is saved to file only periodically (default every 5 seconds). If another program takes control of the data file at that time, and makes it read only, data saving will fail until the file is no longer read only. However, by default qcodes uses a backup location for storing data if the primary location becomes unwritable. By default it is C:/Users/*your_user_name*/AppData/Local/qcodes-elab/data_backup. If you wish to use another location, you can specify it for each dataset by feeding backup_location='your preferred location' to loop.get_data_set() or new_data(). Alternatively, you can set the location globally for the current session (i.e. need to redefine if kernel restarts) by qcodes.config['core']['backup_location']='your preferred location'.
