@@ -192,3 +192,36 @@ for j in range(5):
     pp.add(data.conductance,subplot=j)
     outerloop.run()
 ```
+
+# Less complicated experiments: ArrayParameter and Measure
+Sometimes, you want to measure _without_ a loop. For example, if you have an instrument with a buffer that needs to be read out, e.g., an oscilloscope. The instrument gives you all the data you need in one shot. If the instrument has a parameter for reading out the buffer, it likely uses ArrayParameter, which, as the name suggests, is a parameter that stores arrays of values.
+
+In which case we can use:
+
+```python
+station.set_measurement(Oscilloscope.read_buffer)
+measurement=qc.Measure(*station.measure())
+data=measurement.get_data_set(name='ReadOscBuffer')
+measurement.run()
+```
+That's it! You get a qcodes dataset of the correct shape.
+
+You may need to define your own parameter. qc.ArrayParameterWrapper might be useful if there is a very well defined get_cmd (c.f. Parameter examples above). 
+
+```python
+def get_buffer()
+    return instrument.buffer_reading()
+
+buffer=qc.ArrayParameterWrapper(name='buffer',label='Voltage',unit='V',get_cmd=get_buffer)
+```
+This can then be included in station.set_measurement.
+
+Of course, the array parameter _can_ be embedded in loops if you like (now it's getting complicated again). Say we want to step a gate voltage offset and see how the oscilloscope signal changes, we would do:
+
+```python
+station.set_measurement(Oscilloscope.read_buffer)
+loop=qc.Loop(VoltageSource.volt.sweep(0,1,num=101),delay=0.1).each(*station.measure())
+data=loop.get_data_set(name='Vg (0 1)V and read_osc_buffer')
+loop.run()
+```
+The included qc.Plot() doesn't work so well with such a situation, however loading the data with qc.load_data_num and plotting with matplotlib works just fine.
