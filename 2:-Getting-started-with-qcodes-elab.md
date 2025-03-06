@@ -224,4 +224,4 @@ loop=qc.Loop(VoltageSource.volt.sweep(0,1,num=101),delay=0.1).each(*station.meas
 data=loop.get_data_set(name='Vg (0 1)V and read_osc_buffer')
 loop.run()
 ```
-The included qc.Plot() doesn't work so well with such a situation, however loading the data with qc.load_data_num and plotting with matplotlib works just fine.
+The resulting data can be plotting with either qc.Plot(), or with matplotlib.
